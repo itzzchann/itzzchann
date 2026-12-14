@@ -58,10 +58,6 @@
 </p>
 
 <p align="center">
-  <img src="https://media.giphy.com/media/p9zGMYsCSglyMgnJgN/giphy.gif" height="160" alt="A cat typing on a laptop" />
-</p>
-
-<p align="center">
   <img src="./assets/footer.svg" width="100%" alt="The most important thing in communication is hearing what isn't said. Peter Drucker" />
 </p>
 
