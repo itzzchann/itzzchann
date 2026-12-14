@@ -96,8 +96,8 @@ footer = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" 
 {lanes(.95)}
   </g>
   <g class="head">
-    <rect x="{LX0 - 1}" y="{LANE_Y - 18}" width="2" height="{LANES_BOTTOM - LANE_Y + 36}" fill="url(#head)"/>
-    <circle cx="{LX0}" cy="{LANE_Y - 18}" r="3.5" fill="{INK}"/>
+    <rect x="{LX0 - 1}" y="{LANE_Y - 10}" width="2" height="{LANES_BOTTOM - LANE_Y + 24}" fill="url(#head)"/>
+    <circle cx="{LX0}" cy="{LANE_Y - 10}" r="3.5" fill="{INK}"/>
   </g>
 </svg>"""
 (OUT / "footer.svg").write_text(footer)
