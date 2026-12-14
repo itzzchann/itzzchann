@@ -1,6 +1,10 @@
 ![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs and vision.](./assets/header.svg)
 
 <p align="center">
+  <img src="./assets/typing.svg" width="100%" alt="I build across speech, LLMs and computer vision; speech is where I've gone deepest." />
+</p>
+
+<p align="center">
   <a href="https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/"><img src="https://img.shields.io/badge/LinkedIn-Tr%E1%BA%A7n%20Anh%20T%C3%BA-22D3EE?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=18181b" alt="LinkedIn" /></a>
   <a href="mailto:tutrananh444@gmail.com"><img src="https://img.shields.io/badge/Email-tutrananh444%40gmail.com-58A6FF?style=for-the-badge&logo=gmail&logoColor=white&labelColor=18181b" alt="Email" /></a>
 </p>
@@ -9,14 +13,8 @@
   <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann"><img src="./assets/highlights.svg" width="100%" alt="GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop." /></a>
 </p>
 
-<p align="center">I build across speech, LLMs and computer vision; speech is where I've gone deepest.</p>
-
 <p align="center">
   <img src="./assets/terminal-about.gif" width="100%" alt="Terminal: strongest in speaker diarization and ASR; approach: from raw audio to something people can use. Then git log shows five of my MeetingMindAI commits: RunPod GPU config, realtime resampler fix, Qwen3-ASR as default, Silero VAD backend, FFmpeg decoding. Beside it, pixel art of a desk at night." />
-</p>
-
-<p align="center">
-  <img src="https://media.giphy.com/media/p9zGMYsCSglyMgnJgN/giphy.gif" height="200" alt="A cat typing on a laptop" />
 </p>
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
@@ -78,6 +76,10 @@ I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible
 
 <p align="center">
   <img src="https://github.com/itzzchann/itzzchann/raw/output/snake-card.svg" width="100%" alt="Contribution Activity: a snake eats the last year of contributions" />
+</p>
+
+<p align="center">
+  <img src="https://media.giphy.com/media/p9zGMYsCSglyMgnJgN/giphy.gif" height="160" alt="A cat typing on a laptop" />
 </p>
 
 <p align="center">

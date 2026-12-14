@@ -27,9 +27,9 @@ def font(name, size):
     raise SystemExit(f"font {name} not found")
 
 
-MONO = font("NotoSansMono-Regular.ttf", 13)
-MONO_B = font("NotoSansMono-Bold.ttf", 13)
-LOG = font("NotoSansMono-Regular.ttf", 11)
+MONO = font("NotoSansMono-Regular.ttf", 14)
+MONO_B = font("NotoSansMono-Bold.ttf", 14)
+LOG = font("NotoSansMono-Regular.ttf", 13)
 SMALL = font("NotoSansMono-Regular.ttf", 12)
 CW = MONO.getlength("M")
 
@@ -77,7 +77,7 @@ ART_URL = "https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd
 ART_CACHE = Path("/tmp") / "kirokaze-desk.gif"
 if not ART_CACHE.exists():
     urllib.request.urlretrieve(ART_URL, ART_CACHE)
-PX0, PY0, PX1, PY1 = 456, 60, 940, 330
+PX0, PY0, PX1, PY1 = 536, 60, 940, 330
 _art = Image.open(ART_CACHE)
 ART_MS = _art.info.get("duration", 30) or 30
 AW = PX1 - PX0 - 4
@@ -116,7 +116,7 @@ def frame(n):
     title = "anhtu@haui: ~/profile - zsh"
     d.text(((W - SMALL.getlength(title)) / 2, 13), title, font=SMALL, fill=FAINT)
     d.text((W - 24 - SMALL.getlength("utf-8"), 13), "utf-8", font=SMALL, fill=FAINT)
-    d.line((440, 52, 440, H - 14), fill=LINE)
+    d.line((520, 52, 520, H - 14), fill=LINE)
 
     # ---- left: terminal
     x0, y, lh = 24, 56, 22

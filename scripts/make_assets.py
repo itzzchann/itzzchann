@@ -1,4 +1,4 @@
-"""Build assets/divider.svg, assets/footer-wave.svg and assets/highlights.svg in the README palette.
+"""Build assets/divider.svg, footer-wave.svg, highlights.svg and typing.svg in the README palette.
 
 Run: python3 scripts/make_assets.py
 (The terminal GIF is built by scripts/make_terminal_gif.py.)
@@ -93,7 +93,7 @@ footer = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" 
 #   Commits: `git shortlog -sn --no-merges origin/develop` on MeetingMindAI (develop is the working branch).
 CELLS = [  # accent, label, big, unit, sub line
     (SPEECH, "ACADEMICS", "3.54", "/ 4.0 GPA", "Artificial Intelligence · HaUI · third year"),
-    (LLM, "MEETINGMINDAI · MY PART", "43", "PRs merged", "234 of 424 commits on develop (55%) · speech, backend, deploy"),
+    (LLM, "MEETINGMINDAI · MY PART", "43", "PRs merged", "234/424 commits on develop · speech, backend, deploy"),
 ]
 HW, HH, GAP = 960, 132, 16
 CW_ = (HW - GAP) / 2
@@ -104,13 +104,58 @@ for i, (acc, label, big, unit, sub) in enumerate(CELLS):
   <g transform="translate({x:.1f},0)">
     <rect x=".5" y=".5" width="{CW_ - 1:.1f}" height="{HH - 1}" rx="16" fill="{PANEL}" stroke="url(#border)"/>
     <rect x="22" y="0" width="56" height="3" rx="1.5" fill="{acc}"/>
-    <text x="24" y="36" fill="{acc}" style="font-family:{MONO};font-size:11px;letter-spacing:1.6px">{label}</text>
+    <text x="24" y="36" fill="{acc}" style="font-family:{MONO};font-size:12px;letter-spacing:1.6px">{label}</text>
     <text x="22" y="84" style="font-family:{SANS}"><tspan fill="{INK}" style="font-size:44px;font-weight:700;letter-spacing:-1px">{big}</tspan><tspan dx="10" fill="{DIM}" style="font-size:18px;font-weight:500">{unit}</tspan></text>
-    <text x="24" y="112" fill="{FAINT}" style="font-family:{MONO};font-size:12px">{sub}</text>
+    <text x="24" y="112" fill="{DIM}" style="font-family:{MONO};font-size:13px">{sub}</text>
   </g>''')
 highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{HH}" viewBox="0 0 {HW} {HH}" role="img" aria-labelledby="t">
   <title id="t">GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop.</title>
   <defs>{BORDER}</defs>{"".join(cards)}
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)
-print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH)
+
+# ---------------------------------------------------------------- typing line
+# The positioning sentence, typed out once per cycle under the header. Self-made instead of a
+# hosted typing service, so it keeps the palette and never breaks when a third-party host is down.
+# textLength pins the text width, so the reveal lines up whatever monospace font the viewer has.
+# Without CSS animation (some renderers, reduced motion) the full sentence simply shows.
+LINE = "I build across speech, LLMs and computer vision; speech is where I've gone deepest."
+TW_, TH_ = 960, 64
+PREFIX_W = 26                     # "❯ " before the sentence
+TEXT_W = 860                      # pinned rendered width of the sentence
+X0 = (TW_ - PREFIX_W - TEXT_W) / 2
+N = len(LINE)
+CYCLE, TYPE_END = 14, 0.36  # seconds; typing takes 36% of the cycle, then the line holds
+esc = LINE.replace("&", "&amp;").replace("'", "&#8217;")
+typing_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{TW_}" height="{TH_}" viewBox="0 0 {TW_} {TH_}" role="img" aria-labelledby="t">
+  <title id="t">{esc}</title>
+  <defs>
+    {BORDER}
+    <clipPath id="reveal"><rect class="wipe" x="{X0 + PREFIX_W}" y="0" width="{TEXT_W + 4}" height="{TH_}"/></clipPath>
+  </defs>
+  <style>
+    .wipe, .caret {{ animation: type {CYCLE}s infinite; }}
+    @keyframes type {{
+      0% {{ transform: translateX(-{TEXT_W + 4}px); animation-timing-function: steps({N}, end); }}
+      {TYPE_END * 100:.0f}% {{ transform: translateX(0); }}
+      100% {{ transform: translateX(0); }}
+    }}
+    .caret {{ animation-name: caret; }}
+    @keyframes caret {{
+      0% {{ transform: translateX(-{TEXT_W}px); animation-timing-function: steps({N}, end); }}
+      {TYPE_END * 100:.0f}% {{ transform: translateX(0); }}
+      100% {{ transform: translateX(0); }}
+    }}
+    .blink {{ animation: blink 1s steps(1) infinite; }}
+    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .wipe, .caret, .blink {{ animation: none; }} }}
+  </style>
+  <rect x=".5" y=".5" width="{TW_ - 1}" height="{TH_ - 1}" rx="14" fill="{PANEL}" stroke="url(#border)"/>
+  <text x="{X0}" y="{TH_ / 2 + 6}" fill="{SPEECH}" style="font-family:{MONO};font-size:17px">❯</text>
+  <g clip-path="url(#reveal)">
+    <text x="{X0 + PREFIX_W}" y="{TH_ / 2 + 6}" fill="{INK}" textLength="{TEXT_W}" lengthAdjust="spacingAndGlyphs" style="font-family:{MONO};font-size:17px">{esc}</text>
+  </g>
+  <g class="caret"><rect class="blink" x="{X0 + PREFIX_W + TEXT_W + 3}" y="{TH_ / 2 - 9}" width="9" height="19" rx="1" fill="{SPEECH}"/></g>
+</svg>'''
+(OUT / "typing.svg").write_text(typing_svg)
+print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| typing", TW_, TH_)

@@ -30,14 +30,6 @@
     .orb2 { animation: drift2 18s ease-in-out infinite alternate; }
     @keyframes drift1 { to { transform: translate(140px, 40px); } }
     @keyframes drift2 { to { transform: translate(-160px, -30px); } }
-    .line { opacity: 0; animation: cycle 12s infinite; }
-    .l2 { animation-delay: 4s; }
-    .l3 { animation-delay: 8s; }
-    @keyframes cycle {
-      0%      { opacity: 0; transform: translateY(10px); }
-      4%, 30% { opacity: 1; transform: translateY(0); }
-      34%, 100% { opacity: 0; transform: translateY(-10px); }
-    }
     .cursor { animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
     .dot { animation: pulse 2s ease-in-out infinite; transform-origin: 64px 56px; }
@@ -72,9 +64,7 @@
     <text x="48" y="222" fill="#71717a">~</text>
     <text x="66" y="222" fill="#58a6ff">❯</text>
     <g fill="#f4f4f5">
-      <text class="line" x="92" y="222">teaching machines to listen<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
-      <text class="line l2" x="92" y="222">speaker diarization &amp; ASR<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
-      <text class="line l3" x="92" y="222">offline RAG chatbots &amp; YOLO<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
+      <text x="92" y="222">teaching machines to listen<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
     </g>
   </g>
 
