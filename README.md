@@ -37,17 +37,17 @@
 ## Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,linux,git&perline=7&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, Linux, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,githubactions,aws,git&perline=8&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
 | :--- | :--- | :--- |
-| ![Speech & Voice AI](https://img.shields.io/badge/Speech_%26_Voice_AI-58A6FF?style=flat-square) | Speaker diarization, Silero VAD, CAM++ speaker embeddings, spectral / agglomerative clustering, Qwen3-ASR 1.7B, `torchaudio`, `librosa`, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-| ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25, RRF hybrid search, `sentence-transformers`, RAGAS evaluation | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
-| ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV, Pillow | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-| ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel, PostgreSQL, MinIO / S3, Streamlit, Docker, Linux | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Docker multi-stage builds, GitHub Actions, AWS EC2, RunPod Serverless (GPU), Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Speech](https://img.shields.io/badge/Speech-58A6FF?style=flat-square) | Silero VAD, CAM++, spectral / agglomerative clustering, Qwen3-ASR 1.7B, faster-whisper, librosa, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25 + RRF hybrid search, RAGAS evaluation · OpenAI / Groq APIs, PDF / DOCX export | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot), [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
+| ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Backend & Testing](https://img.shields.io/badge/Backend_%26_Testing-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel / SQLAlchemy, PostgreSQL, MinIO / S3, JWT auth, pytest (unit + E2E) | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
+| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Docker / Docker Compose, GitHub Actions, AWS EC2, RunPod Serverless, Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 
 <img src="./assets/section-04.svg" width="100%" alt="Section 04 of 04" />
 
