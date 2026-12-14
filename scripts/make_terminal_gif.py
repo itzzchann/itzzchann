@@ -47,7 +47,7 @@ script = [
     ("out", [("exploring:", SPEECH)]),
     ("out", [("  - ", FAINT), ("LLMs & RAG (TOEIC Master)", LLM)]),
     ("out", [("  - ", FAINT), ("computer vision (ParkVision AI)", VISION)]),
-    ("out", [("  - ", FAINT), ("GPU inference (CUDA, bf16)", GPU)]),
+    ("out", [("  - ", FAINT), ("GPU inference (PyTorch, bf16)", GPU)]),
     ("cmd", 'echo "Listen first, then build."'),
     ("out", [("Listen first, then build.", DIM)]),
     ("end",),

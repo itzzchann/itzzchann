@@ -1,4 +1,4 @@
-![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs, vision and GPU.](./assets/header.svg)
+![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs and vision.](./assets/header.svg)
 
 <p align="center">
   <a href="https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/"><img src="https://img.shields.io/badge/LinkedIn-Tr%E1%BA%A7n%20Anh%20T%C3%BA-22D3EE?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=18181b" alt="LinkedIn" /></a>
@@ -18,8 +18,8 @@
 ## 👋 &nbsp;Hi, I'm Anh Tú
 
 Third-year Artificial Intelligence student at Hanoi University of Industry (HaUI).
-I build across speech, LLMs, computer vision and GPU code; speech is where I've
-gone deepest.
+I build across speech, LLMs and computer vision; speech is where I've gone
+deepest.
 
 * 💼 **Looking for**: a part-time AI Engineer internship in Hanoi, available now.
 * 📫 **Reach me**: tutrananh444@gmail.com · [LinkedIn](https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/)
@@ -62,23 +62,21 @@ I wrote 83 of the repository's 181 commits. **What I was responsible for**, by m
 | :--- | :--- | :--- |
 | 📘 [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) | A TOEIC tutor chatbot that runs fully offline: Gemma 2 on Ollama, hybrid BM25 + ChromaDB retrieval fused with RRF, on a plain CPU with 8 GB of RAM | LLMs & RAG |
 | 🅿️ [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) | YOLOv8 marks each parking space free or taken from live video, served through FastAPI and a Streamlit dashboard | Computer vision |
-| 🌊 [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) | 3D FDTD electromagnetic simulation with sequential, OpenMP and CUDA backends, checked against each other | GPU & HPC |
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
 ## 🧰 &nbsp;Tech stack & inference ecosystem
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,cpp,fastapi,postgres,docker,linux,git&perline=8&theme=dark" alt="Python, PyTorch, C++, FastAPI, PostgreSQL, Docker, Linux, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,linux,git&perline=7&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, Linux, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
 | :--- | :--- | :--- |
-| ![Languages](https://img.shields.io/badge/Languages-F4F4F5?style=flat-square) | **Python** (main), C++17, CUDA | All projects · [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) |
 | ![Speech & Voice AI](https://img.shields.io/badge/Speech_%26_Voice_AI-58A6FF?style=flat-square) | Speaker diarization, Silero VAD, CAM++ speaker embeddings, spectral / agglomerative clustering, Qwen3-ASR 1.7B, `torchaudio`, `librosa`, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 | ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25, RRF hybrid search, `sentence-transformers`, RAGAS evaluation | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
 | ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV, Pillow | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![GPU & HPC](https://img.shields.io/badge/GPU_%26_HPC-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference, CUDA, OpenMP | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) |
+| ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 | ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel, PostgreSQL, MinIO / S3, Streamlit, Docker, Linux | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
