@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal running neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab at HaUI, seeking a part-time AI Engineer internship in Hanoi, strongest in speaker diarization and ASR, building MeetingMindAI, exploring speech, LLMs and RAG, and computer vision, prefers shipping products over papers. Beside it, pixel art of a desk at night." />
+  <img src="./assets/terminal-about.gif" width="100%" alt="A 1 AM desktop: Kirokaze's pixel-art scene of someone coding at a desk is the wallpaper, a menu bar shows 1:00 AM, rap and americano, and a terminal window runs neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab, seeking a part-time AI Engineer internship in Hanoi, strongest in speaker diarization and ASR, building MeetingMindAI, exploring speech, LLMs and RAG, and computer vision, prefers shipping products over papers." />
 </p>
 
 <img src="./assets/section-01.svg" width="100%" alt="Section 01 of 04" />
