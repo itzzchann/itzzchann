@@ -93,7 +93,7 @@ footer = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" 
 #   Commits: `git shortlog -sn --no-merges origin/develop` on MeetingMindAI (develop is the working branch).
 CELLS = [  # accent, label, big, unit, sub line
     (SPEECH, "ACADEMICS", "3.54", "/ 4.0 GPA", "Artificial Intelligence · HaUI · third year"),
-    (LLM, "MEETINGMINDAI · MY PART", "43", "PRs merged", "234 of 424 commits on develop (55%) · speech, backend, deploy"),
+    (LLM, "MEETINGMINDAI · MY PART", "43", "PRs merged", "234/424 commits on develop · speech, backend, deploy"),
 ]
 HW, HH, GAP = 960, 132, 16
 CW_ = (HW - GAP) / 2
@@ -104,13 +104,14 @@ for i, (acc, label, big, unit, sub) in enumerate(CELLS):
   <g transform="translate({x:.1f},0)">
     <rect x=".5" y=".5" width="{CW_ - 1:.1f}" height="{HH - 1}" rx="16" fill="{PANEL}" stroke="url(#border)"/>
     <rect x="22" y="0" width="56" height="3" rx="1.5" fill="{acc}"/>
-    <text x="24" y="36" fill="{acc}" style="font-family:{MONO};font-size:11px;letter-spacing:1.6px">{label}</text>
+    <text x="24" y="36" fill="{acc}" style="font-family:{MONO};font-size:12px;letter-spacing:1.6px">{label}</text>
     <text x="22" y="84" style="font-family:{SANS}"><tspan fill="{INK}" style="font-size:44px;font-weight:700;letter-spacing:-1px">{big}</tspan><tspan dx="10" fill="{DIM}" style="font-size:18px;font-weight:500">{unit}</tspan></text>
-    <text x="24" y="112" fill="{FAINT}" style="font-family:{MONO};font-size:12px">{sub}</text>
+    <text x="24" y="112" fill="{DIM}" style="font-family:{MONO};font-size:13px">{sub}</text>
   </g>''')
 highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{HH}" viewBox="0 0 {HW} {HH}" role="img" aria-labelledby="t">
   <title id="t">GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop.</title>
   <defs>{BORDER}</defs>{"".join(cards)}
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)
+
 print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH)
