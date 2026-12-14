@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="24" viewBox="0 0 1000 24" role="img" aria-label="Section divider">
+  <defs>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#58A6FF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#58A6FF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#58A6FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#58A6FF"/><stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-400%" width="200%" height="900%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect x="60" y="11.5" width="880" height="1" fill="url(#hair)"/>
+  <rect x="464.0" y="11.0" width="72" height="2" rx="1" fill="url(#accent)" filter="url(#glow)" opacity=".8"/>
+  <rect x="464.0" y="11.0" width="72" height="2" rx="1" fill="url(#accent)"/>
+</svg>
