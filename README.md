@@ -1,8 +1,4 @@
-![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs and vision.](./assets/header.svg)
-
-<p align="center">
-  <img src="./assets/typing.svg" width="100%" alt="I build across speech, LLMs and computer vision; speech is where I've gone deepest." />
-</p>
+![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi. I build across speech, LLMs and computer vision; speech is where I've gone deepest.](./assets/header.svg)
 
 <p align="center">
   <a href="https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/"><img src="https://img.shields.io/badge/LinkedIn-Tr%E1%BA%A7n%20Anh%20T%C3%BA-22D3EE?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=18181b" alt="LinkedIn" /></a>

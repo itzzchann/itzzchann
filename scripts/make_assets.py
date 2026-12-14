@@ -1,4 +1,4 @@
-"""Build assets/divider.svg, footer-wave.svg, highlights.svg and typing.svg in the README palette.
+"""Build assets/divider.svg, assets/footer-wave.svg and assets/highlights.svg in the README palette.
 
 Run: python3 scripts/make_assets.py
 (The terminal GIF is built by scripts/make_terminal_gif.py.)
@@ -114,48 +114,4 @@ highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{H
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)
 
-# ---------------------------------------------------------------- typing line
-# The positioning sentence, typed out once per cycle under the header. Self-made instead of a
-# hosted typing service, so it keeps the palette and never breaks when a third-party host is down.
-# textLength pins the text width, so the reveal lines up whatever monospace font the viewer has.
-# Without CSS animation (some renderers, reduced motion) the full sentence simply shows.
-LINE = "I build across speech, LLMs and computer vision; speech is where I've gone deepest."
-TW_, TH_ = 960, 64
-PREFIX_W = 26                     # "❯ " before the sentence
-TEXT_W = 860                      # pinned rendered width of the sentence
-X0 = (TW_ - PREFIX_W - TEXT_W) / 2
-N = len(LINE)
-CYCLE, TYPE_END = 14, 0.36  # seconds; typing takes 36% of the cycle, then the line holds
-esc = LINE.replace("&", "&amp;").replace("'", "&#8217;")
-typing_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{TW_}" height="{TH_}" viewBox="0 0 {TW_} {TH_}" role="img" aria-labelledby="t">
-  <title id="t">{esc}</title>
-  <defs>
-    {BORDER}
-    <clipPath id="reveal"><rect class="wipe" x="{X0 + PREFIX_W}" y="0" width="{TEXT_W + 4}" height="{TH_}"/></clipPath>
-  </defs>
-  <style>
-    .wipe, .caret {{ animation: type {CYCLE}s infinite; }}
-    @keyframes type {{
-      0% {{ transform: translateX(-{TEXT_W + 4}px); animation-timing-function: steps({N}, end); }}
-      {TYPE_END * 100:.0f}% {{ transform: translateX(0); }}
-      100% {{ transform: translateX(0); }}
-    }}
-    .caret {{ animation-name: caret; }}
-    @keyframes caret {{
-      0% {{ transform: translateX(-{TEXT_W}px); animation-timing-function: steps({N}, end); }}
-      {TYPE_END * 100:.0f}% {{ transform: translateX(0); }}
-      100% {{ transform: translateX(0); }}
-    }}
-    .blink {{ animation: blink 1s steps(1) infinite; }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .wipe, .caret, .blink {{ animation: none; }} }}
-  </style>
-  <rect x=".5" y=".5" width="{TW_ - 1}" height="{TH_ - 1}" rx="14" fill="{PANEL}" stroke="url(#border)"/>
-  <text x="{X0}" y="{TH_ / 2 + 6}" fill="{SPEECH}" style="font-family:{MONO};font-size:17px">❯</text>
-  <g clip-path="url(#reveal)">
-    <text x="{X0 + PREFIX_W}" y="{TH_ / 2 + 6}" fill="{INK}" textLength="{TEXT_W}" lengthAdjust="spacingAndGlyphs" style="font-family:{MONO};font-size:17px">{esc}</text>
-  </g>
-  <g class="caret"><rect class="blink" x="{X0 + PREFIX_W + TEXT_W + 3}" y="{TH_ / 2 - 9}" width="9" height="19" rx="1" fill="{SPEECH}"/></g>
-</svg>'''
-(OUT / "typing.svg").write_text(typing_svg)
-print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| typing", TW_, TH_)
+print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH)
