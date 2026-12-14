@@ -62,13 +62,8 @@ computer vision.
 </p>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/heatmap?username=itzzchann&theme=github-dark&mode=dark" width="100%" alt="Contribution Activity heatmap" />
+  <img src="https://github.com/itzzchann/itzzchann/raw/output/snake-card.svg" width="100%" alt="Contribution Activity: a snake eats the last year of contributions" />
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/itzzchann/itzzchann/raw/output/snake-dark.svg" />
-  <img alt="Contribution snake" src="https://github.com/itzzchann/itzzchann/raw/output/snake.svg" width="100%" />
-</picture>
 
 <p align="center">
   <img src="https://www.gitskins.com/api/section/stack?username=itzzchann&theme=github-dark&mode=dark" width="100%" alt="Language Stack" />
