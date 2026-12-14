@@ -13,8 +13,6 @@
   <img src="./assets/terminal-about.gif" width="100%" alt="Terminal running neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab at HaUI, seeking a part-time AI Engineer internship in Hanoi, strongest in speaker diarization and ASR, building MeetingMindAI, exploring speech, LLMs and RAG, and computer vision, prefers shipping products over papers. Beside it, pixel art of a desk at night." />
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
 <img src="./assets/section-01.svg" width="100%" alt="Section 01 of 04" />
 
 ## Featured project: MeetingMindAI
@@ -24,7 +22,6 @@
   <tr>
     <td valign="middle"><a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="./assets/featured-meetingmindai.svg" width="420" alt="MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings to speaker-labelled transcripts and meeting documents" /></a></td>
     <td valign="middle" align="left">
-      <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/commits/develop"><img src="https://img.shields.io/github/last-commit/AE-AI-HIT16/MeetingMindAI/develop?label=last%20commit&style=flat&labelColor=18181b&color=58A6FF" height="24" alt="Last commit on develop" /></a><br />
       <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="https://img.shields.io/github/languages/top/AE-AI-HIT16/MeetingMindAI?style=flat&labelColor=18181b&color=22D3EE" height="24" alt="Top language" /></a><br />
       <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/graphs/contributors"><img src="https://img.shields.io/github/contributors/AE-AI-HIT16/MeetingMindAI?style=flat&labelColor=18181b&color=A78BFA" height="24" alt="Contributors" /></a>
     </td>
@@ -36,8 +33,6 @@
 
 - **My part:** diarization and ASR, the realtime pipeline, backend integration and GPU deployment on RunPod & AWS EC2 · [my merged PRs](https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann)
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
 <img src="./assets/section-02.svg" width="100%" alt="Section 02 of 04" />
 
 ## Other projects
@@ -46,8 +41,6 @@
 | :--- | :--- | :--- |
 | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) | A TOEIC tutor chatbot that runs fully offline: Gemma 2 on Ollama, hybrid BM25 + ChromaDB retrieval fused with RRF, on a plain CPU with 8 GB of RAM | LLMs & RAG |
 | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) | YOLOv8 marks each parking space free or taken from live video, served through FastAPI and a Streamlit dashboard | Computer vision |
-
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
 <img src="./assets/section-03.svg" width="100%" alt="Section 03 of 04" />
 
@@ -65,8 +58,6 @@
 | ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 | ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel, PostgreSQL, MinIO / S3, Streamlit, Docker, Linux | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
 | ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Docker multi-stage builds, GitHub Actions, AWS EC2, RunPod Serverless (GPU), Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
 <img src="./assets/section-04.svg" width="100%" alt="Section 04 of 04" />
 
