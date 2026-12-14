@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal running neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab at HaUI, focus on speech AI (diarization and ASR), also LLMs, RAG and computer vision, building MeetingMindAI, prefers shipping products over papers, seeking an AI Engineer internship in Hanoi. Beside it, pixel art of a desk at night." />
+  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal running neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab at HaUI, seeking a part-time AI Engineer internship in Hanoi, strongest in speaker diarization and ASR, building MeetingMindAI, exploring speech, LLMs and RAG, and computer vision, prefers shipping products over papers. Beside it, pixel art of a desk at night." />
 </p>
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
