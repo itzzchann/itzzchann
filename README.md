@@ -1,36 +1,27 @@
-![Hey, I'm Anh Tu. AI Engineer Intern in Hanoi, teaching machines to listen.](./assets/header.svg)
+![Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs, vision and GPU.](./assets/header.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/"><img src="https://img.shields.io/badge/LinkedIn-Tran%20Anh%20Tu-22D3EE?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=18181b" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/"><img src="https://img.shields.io/badge/LinkedIn-Tr%E1%BA%A7n%20Anh%20T%C3%BA-22D3EE?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=18181b" alt="LinkedIn" /></a>
   <a href="mailto:tutrananh444@gmail.com"><img src="https://img.shields.io/badge/Email-tutrananh444%40gmail.com-58A6FF?style=for-the-badge&logo=gmail&logoColor=white&labelColor=18181b" alt="Email" /></a>
-  <a href="https://www.facebook.com/tu.chann.174"><img src="https://img.shields.io/badge/Facebook-tu.chann.174-A78BFA?style=for-the-badge&logo=facebook&logoColor=white&labelColor=18181b" alt="Facebook" /></a>
-  <a href="https://www.instagram.com/itzzchann.174"><img src="https://img.shields.io/badge/Instagram-itzzchann.174-FB7185?style=for-the-badge&logo=instagram&logoColor=white&labelColor=18181b" alt="Instagram" /></a>
 </p>
 
 <p align="center">
-  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal: Tran Anh Tu, AI Engineer Intern, part-time, HaUI third year, strongest in speaker diarization and ASR. Beside it, a live MeetingMindAI panel splits a Vietnamese meeting into speakers and captions." />
+  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann"><img src="./assets/highlights.svg" width="100%" alt="GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 21 merged pull requests, 83 of 181 commits." /></a>
+</p>
+
+<p align="center">
+  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal: Trần Anh Tú, seeking a part-time AI Engineer internship, HaUI third year, GPA 3.54, strongest in speaker diarization and ASR. Beside it, pixel art of a desk at night." />
 </p>
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
 ## 👋 &nbsp;Hi, I'm Anh Tú
 
-Third-year student at Hanoi University of Industry (HaUI). Speech is where
-I've done most of my hands-on work, and I also build with LLMs and
-computer vision.
+Third-year Artificial Intelligence student at Hanoi University of Industry (HaUI).
+I build across speech, LLMs, computer vision and GPU code; speech is where I've
+gone deepest.
 
-* 🎙️ **Speech**: on [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI)
-  I'm responsible for speaker diarization (Silero VAD + CAM++) and ASR
-  (Qwen3-ASR 1.7B) for Vietnamese meeting recordings: who spoke, when,
-  and what they said.
-* 📘 **LLMs & RAG**: [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot)
-  is a tutor chatbot that runs fully offline: Gemma 2 on Ollama with hybrid
-  BM25 + ChromaDB retrieval, on a plain CPU with 8 GB of RAM.
-* 🅿️ **Computer vision**: [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection)
-  uses YOLOv8 to mark each parking space free or taken from live video.
-* 💼 **Looking for**: a part-time AI Engineer internship in Hanoi, available
-  now. Speech is my strongest area, and I'm keen to learn whatever your
-  team works on.
+* 💼 **Looking for**: a part-time AI Engineer internship in Hanoi, available now.
 * 📫 **Reach me**: tutrananh444@gmail.com · [LinkedIn](https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/)
 
 <p align="center">
@@ -39,38 +30,67 @@ computer vision.
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
+## ⭐ &nbsp;Featured project: MeetingMindAI
+
+<p align="center">
+  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="https://img.shields.io/badge/AE--AI--HIT16-MeetingMindAI-58A6FF?style=for-the-badge&logo=github&logoColor=white&labelColor=18181b" alt="MeetingMindAI repository" /></a>
+  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann"><img src="https://img.shields.io/github/issues-search?query=repo%3AAE-AI-HIT16%2FMeetingMindAI%20is%3Apr%20is%3Amerged%20author%3Aitzzchann&label=my%20merged%20PRs&style=for-the-badge&labelColor=18181b&color=22D3EE" alt="My merged pull requests in MeetingMindAI" /></a>
+</p>
+
+A team system that turns Vietnamese meeting recordings into speaker-labelled
+transcripts and meeting documents. The offline pipeline is
+
+```text
+Silero VAD → CAM++ speaker embeddings → speaker turns → Qwen3-ASR 1.7B → LLM summary & documents
+```
+
+I wrote 83 of the repository's 181 commits. **What I was responsible for**, by merged PR:
+
+| Area | My pull requests |
+| :--- | :--- |
+| 🎙️ **Speech pipeline** | [#35](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/35) Silero VAD offline backend and diarization-first transcription · [#37](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/37) Qwen3-ASR 1.7B experiment, promoted to the default ASR |
+| 🗣️ **Speaker diarization** | [#9](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/9) sub-segmentation before embedding extraction · [#10](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/10) spectral + agglomerative clustering in place of the basic clusterer · [#12](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/12) word-level speaker attribution for ASR output · [#20](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/20) / [#21](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/21) VAD fixes for short audio, FFmpeg decoding of compressed formats |
+| ⚡ **Realtime** | [#68](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/68) realtime pipeline v2: lower partial-transcript latency, partials reconciled by utterance, clean WebSocket shutdown |
+| 🔗 **Backend & integration** | [#7](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/7) API ↔ LLM bridge · [#11](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/11) schema alignment · [#16](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/16) real database in place of the mock · [#17](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/17) meeting CRUD endpoints with E2E tests · [#31](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/31) phase 2 end-to-end integration with async document jobs · [#36](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/36) reproducible local setup, test suite isolated from live services |
+| 📄 **LLM & documents** | [#14](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/14) LLM summarize route · [#23](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/23) Markdown / DOCX / PDF export · [#29](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/29) extraction-first document planner to cut LLM calls · [#39](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/39) export presets |
+
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+
+## 🧩 &nbsp;Other projects
+
+| Project | What it is | Domain |
+| :--- | :--- | :--- |
+| 📘 [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) | A TOEIC tutor chatbot that runs fully offline: Gemma 2 on Ollama, hybrid BM25 + ChromaDB retrieval fused with RRF, on a plain CPU with 8 GB of RAM | LLMs & RAG |
+| 🅿️ [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) | YOLOv8 marks each parking space free or taken from live video, served through FastAPI and a Streamlit dashboard | Computer vision |
+| 🌊 [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) | 3D FDTD electromagnetic simulation with sequential, OpenMP and CUDA backends, checked against each other | GPU & HPC |
+
+<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
+
 ## 🧰 &nbsp;Tech stack & inference ecosystem
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,cpp,fastapi,postgres,docker,linux,cmake,git&perline=9&theme=dark" alt="Python, PyTorch, C++, FastAPI, PostgreSQL, Docker, Linux, CMake, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,cpp,fastapi,postgres,docker,linux,git&perline=8&theme=dark" alt="Python, PyTorch, C++, FastAPI, PostgreSQL, Docker, Linux, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
 | :--- | :--- | :--- |
-| ![Speech & Voice AI](https://img.shields.io/badge/Speech_%26_Voice_AI-58A6FF?style=flat-square) | Speaker diarization, Silero VAD, CAM++ speaker embeddings, Qwen3-ASR 1.7B, `torchaudio`, `librosa`, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Languages](https://img.shields.io/badge/Languages-F4F4F5?style=flat-square) | **Python** (main), C++17, CUDA | All projects · [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) |
+| ![Speech & Voice AI](https://img.shields.io/badge/Speech_%26_Voice_AI-58A6FF?style=flat-square) | Speaker diarization, Silero VAD, CAM++ speaker embeddings, spectral / agglomerative clustering, Qwen3-ASR 1.7B, `torchaudio`, `librosa`, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 | ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25, RRF hybrid search, `sentence-transformers`, RAGAS evaluation | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
 | ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV, Pillow | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![GPU & HPC](https://img.shields.io/badge/GPU_%26_HPC-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference, CUDA, OpenMP, C++17 | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) |
-| ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | Python, FastAPI, Pydantic, Streamlit, PostgreSQL, MinIO / S3, Docker, Linux | All of the above |
+| ![GPU & HPC](https://img.shields.io/badge/GPU_%26_HPC-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference, CUDA, OpenMP | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [fdtd-3d-gpu-hpc](https://github.com/itzzchann/fdtd-3d-gpu-hpc) |
+| ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel, PostgreSQL, MinIO / S3, Streamlit, Docker, Linux | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
 ## 📊 &nbsp;GitHub activity
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=itzzchann&theme=github-dark&mode=dark" width="100%" alt="Profile Signal: stars, contributions, repos and followers" />
-</p>
-
-<p align="center">
   <img src="https://github.com/itzzchann/itzzchann/raw/output/snake-card.svg" width="100%" alt="Contribution Activity: a snake eats the last year of contributions" />
-</p>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=itzzchann&theme=github-dark&mode=dark" width="100%" alt="Language Stack" />
 </p>
 
 <p align="center">
   <img src="./assets/footer-wave.svg" width="100%" alt="The most important thing in communication is hearing what isn't said. Peter Drucker" />
 </p>
 
-<p align="center"><sub>Desk pixel art in the terminal by Kirokaze · cards by <a href="https://www.gitskins.com">GitSkins</a></sub></p>
+<p align="center"><sub>Desk pixel art in the terminal by Kirokaze</sub></p>
