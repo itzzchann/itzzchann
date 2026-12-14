@@ -27,43 +27,48 @@ def font(name, size):
     raise SystemExit(f"font {name} not found")
 
 
-MONO = font("NotoSansMono-Regular.ttf", 14)
-MONO_B = font("NotoSansMono-Bold.ttf", 14)
+MONO = font("NotoSansMono-Regular.ttf", 13)
+MONO_B = font("NotoSansMono-Bold.ttf", 13)
+LOG = font("NotoSansMono-Regular.ttf", 11)
 SMALL = font("NotoSansMono-Regular.ttf", 12)
 CW = MONO.getlength("M")
 
 FRAME_MS = 70
 
 # ---------------------------------------------------------------- terminal script
-PROMPT = [("→ ", SPEECH), ("~/profile ", LLM)]
+def prompt(cwd):
+    return [("→ ", SPEECH), (f"{cwd} ", LLM)]
+
+
+# Each fact on this card appears nowhere else on the profile: identity, contact and numbers
+# live in the header, badges and highlights strip. The git log lines are real commits of mine
+# on MeetingMindAI's develop branch (5 picked out of 234), so keep them in sync if you edit them.
 script = [
-    ("cmd", "cat anhtu.yaml"),
-    ("out", [("name:       ", SPEECH), ('"Trần Anh Tú"', INK)]),
-    ("out", [("seeking:    ", SPEECH), ('"AI Engineer Intern, part-time"', INK)]),
-    ("out", [("school:     ", SPEECH), ('"HaUI, AI, third year"', INK)]),
-    ("out", [("gpa:        ", SPEECH), ("3.54 / 4.0", INK)]),
+    ("cmd", "cat anhtu.yaml", "~/profile"),
     ("out", [("strongest:  ", SPEECH), ('"speaker diarization + ASR"', INK)]),
-    ("out", [("building:   ", SPEECH), ('"MeetingMindAI"', INK)]),
-    ("out", [("exploring:", SPEECH)]),
-    ("out", [("  - ", FAINT), ("LLMs & RAG (TOEIC Master)", LLM)]),
-    ("out", [("  - ", FAINT), ("computer vision (ParkVision AI)", VISION)]),
-    ("out", [("  - ", FAINT), ("GPU inference (PyTorch, bf16)", GPU)]),
-    ("cmd", 'echo "Listen first, then build."'),
-    ("out", [("Listen first, then build.", DIM)]),
-    ("end",),
+    ("out", [("approach:   ", SPEECH), (">-", DIM)]),
+    ("out", [("  From raw audio to something people can use.", INK)]),
+    ("cmd", "git log --oneline --author=itzz", "~/MeetingMindAI"),
+    ("log", [("e6c80c0 ", GPU), ("feat(runpod): ", BACK), ("switch to Qwen3-ASR-1.7B GPU config", INK)]),
+    ("log", [("d59c17b ", GPU), ("fix(realtime): ", BACK), ("preserve streaming resampler phase", INK)]),
+    ("log", [("ae007f4 ", GPU), ("feat(asr): ", BACK), ("promote Qwen3-ASR 1.7B as default", INK)]),
+    ("log", [("572172d ", GPU), ("feat(vad): ", BACK), ("add Silero VAD offline backend", INK)]),
+    ("log", [("6883e88 ", GPU), ("fix(audio): ", BACK), ("decode compressed formats with ffmpeg", INK)]),
+    ("log", [("… 5 picked of 234 commits on develop", FAINT)]),
+    ("end", "~/MeetingMindAI"),
 ]
 
-# Expand into a timeline of (frame, line_index, kind, payload)
+# Expand into a timeline of (frame, kind, payload, cwd)
 events, f = [], 6
 for item in script:
     if item[0] == "cmd":
-        events.append((f, "cmd", item[1]))
+        events.append((f, "cmd", item[1], item[2]))
         f += 4 + math.ceil(len(item[1]) / 2) + 4  # pause, type 2 chars/frame, pause
-    elif item[0] == "out":
-        events.append((f, "out", item[1]))
+    elif item[0] in ("out", "log"):
+        events.append((f, item[0], item[1], None))
         f += 2
     else:
-        events.append((f, "end", None))
+        events.append((f, "end", None, item[1]))
 TYPING_END = f
 
 # ---------------------------------------------------------------- right panel: Kirokaze pixel art
@@ -115,11 +120,13 @@ def frame(n):
 
     # ---- left: terminal
     x0, y, lh = 24, 56, 22
-    for ev_f, kind, payload in events:
+    for ev_f, kind, payload, cwd in events:
         if ev_f > n:
             break
         if kind == "cmd":
-            x = draw_text_runs(d, x0, y, PROMPT, MONO_B)
+            if y > 56:
+                y += 8  # breathing room before a new command
+            x = draw_text_runs(d, x0, y, prompt(cwd), MONO_B)
             typed = min(len(payload), max(0, (n - ev_f - 4) * 2))
             d.text((x, y), payload[:typed], font=MONO, fill=INK)
             if typed < len(payload):
@@ -127,8 +134,11 @@ def frame(n):
                 d.rectangle((cx + 1, y + 2, cx + CW, y + 17), fill=SPEECH)
         elif kind == "out":
             draw_text_runs(d, x0, y, payload)
+        elif kind == "log":
+            draw_text_runs(d, x0, y + 3, payload, LOG)
         else:
-            x = draw_text_runs(d, x0, y, PROMPT, MONO_B)
+            y += 8
+            x = draw_text_runs(d, x0, y, prompt(cwd), MONO_B)
             if (n // 7) % 2 == 0:
                 d.rectangle((x + 1, y + 2, x + CW, y + 17), fill=SPEECH)
         y += lh

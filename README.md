@@ -9,20 +9,11 @@
   <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann"><img src="./assets/highlights.svg" width="100%" alt="GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop." /></a>
 </p>
 
+<p align="center">I build across speech, LLMs and computer vision; speech is where I've gone deepest.</p>
+
 <p align="center">
-  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal: Trần Anh Tú, seeking a part-time AI Engineer internship, HaUI third year, GPA 3.54, strongest in speaker diarization and ASR. Beside it, pixel art of a desk at night." />
+  <img src="./assets/terminal-about.gif" width="100%" alt="Terminal: strongest in speaker diarization and ASR; approach: from raw audio to something people can use. Then git log shows five of my MeetingMindAI commits: RunPod GPU config, realtime resampler fix, Qwen3-ASR as default, Silero VAD backend, FFmpeg decoding. Beside it, pixel art of a desk at night." />
 </p>
-
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
-## 👋 &nbsp;Hi, I'm Anh Tú
-
-Third-year Artificial Intelligence student at Hanoi University of Industry (HaUI).
-I build across speech, LLMs and computer vision; speech is where I've gone
-deepest.
-
-* 💼 **Looking for**: a part-time AI Engineer internship in Hanoi, available now.
-* 📫 **Reach me**: tutrananh444@gmail.com · [LinkedIn](https://www.linkedin.com/in/t%C3%BA-tr%E1%BA%A7n-63213038a/)
 
 <p align="center">
   <img src="https://media.giphy.com/media/p9zGMYsCSglyMgnJgN/giphy.gif" height="200" alt="A cat typing on a laptop" />
