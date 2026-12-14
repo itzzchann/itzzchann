@@ -1,4 +1,5 @@
-"""Build assets/divider.svg, assets/footer-wave.svg and assets/highlights.svg in the README palette.
+"""Build the README's SVG assets in one palette: divider, footer wave, highlights,
+section markers (section-01..04.svg) and the featured-project card.
 
 Run: python3 scripts/make_assets.py
 (The terminal GIF is built by scripts/make_terminal_gif.py.)
@@ -114,4 +115,51 @@ highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{H
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)
 
-print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH)
+
+# ---------------------------------------------------------------- section markers
+# One bar per README section: a glowing pill with the section number, "/ 04", and a rule that
+# fades out to the right. Each section takes one colour of the palette, in page order.
+SECTIONS = [(SPEECH, "Featured project"), (LLM, "Other projects"), (VISION, "Tech stack"), (GPU, "Activity")]
+SW, SH = 960, 52
+for i, (acc, name) in enumerate(SECTIONS, 1):
+    sec = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SW}" height="{SH}" viewBox="0 0 {SW} {SH}" role="img" aria-label="Section {i:02d} of {len(SECTIONS):02d}: {name}">
+  <defs>
+    <linearGradient id="rule" x1="0" x2="1">
+      <stop offset="0" stop-color="{acc}" stop-opacity=".9"/><stop offset="1" stop-color="{acc}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="4" y="8" width="196" height="36" rx="18" fill="{acc}" opacity=".35" filter="url(#glow)"/>
+  <rect x="4.5" y="8.5" width="195" height="35" rx="17.5" fill="{PANEL}" stroke="{acc}" stroke-opacity=".9"/>
+  <circle cx="26" cy="26" r="4.5" fill="{acc}"/>
+  <text x="40" y="32" fill="{INK}" style="font-family:{MONO};font-size:17px;font-weight:700;letter-spacing:2.5px">SECTION {i:02d}</text>
+  <text x="214" y="32" fill="{DIM}" style="font-family:{MONO};font-size:17px;font-weight:600">/ {len(SECTIONS):02d}</text>
+  <rect x="268" y="25" width="{SW - 268}" height="2" rx="1" fill="url(#rule)"/>
+</svg>"""
+    (OUT / f"section-{i:02d}.svg").write_text(sec)
+
+# ---------------------------------------------------------------- featured project card
+# Self-drawn repo card (no third-party card service), sized for the left cell of a two-cell table.
+CW2, CH2 = 480, 168
+chips = [("speech", SPEECH), ("LLM docs", LLM), ("realtime", VISION), ("GPU deploy", GPU)]
+chip_svg, cx = [], 24
+for label, col in chips:
+    w = 16 + len(label) * 7.6
+    chip_svg.append(f'<rect x="{cx}" y="128" width="{w:.0f}" height="22" rx="11" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".6"/>'
+                    f'<text x="{cx + w / 2:.0f}" y="143" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:12px">{label}</text>')
+    cx += w + 8
+card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CW2}" height="{CH2}" viewBox="0 0 {CW2} {CH2}" role="img" aria-labelledby="t">
+  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings to speaker-labelled transcripts and meeting documents. Python.</title>
+  <defs>{BORDER}</defs>
+  <rect x=".5" y=".5" width="{CW2 - 1}" height="{CH2 - 1}" rx="14" fill="{PANEL}" stroke="url(#border)"/>
+  <rect x="24" y="0" width="56" height="3" rx="1.5" fill="{SPEECH}"/>
+  <text x="24" y="38" style="font-family:{MONO};font-size:13px"><tspan fill="{FAINT}">AE-AI-HIT16 /</tspan></text>
+  <text x="24" y="68" fill="{INK}" style="font-family:{SANS};font-size:26px;font-weight:700;letter-spacing:-.5px">MeetingMindAI</text>
+  <text x="24" y="94" fill="{DIM}" style="font-family:{SANS};font-size:14px">Vietnamese meeting recordings in, speaker-labelled</text>
+  <text x="24" y="113" fill="{DIM}" style="font-family:{SANS};font-size:14px">transcripts and meeting documents out.</text>
+  {"".join(chip_svg)}
+  <circle cx="{CW2 - 74}" cy="38" r="5" fill="#3572A5"/>
+  <text x="{CW2 - 64}" y="43" fill="{DIM}" style="font-family:{SANS};font-size:13px">Python</text>
+</svg>"""
+(OUT / "featured-meetingmindai.svg").write_text(card)
+print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| sections", len(SECTIONS), "| card", CW2, CH2)

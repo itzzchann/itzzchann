@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="52" viewBox="0 0 960 52" role="img" aria-label="Section 02 of 04: Other projects">
+  <defs>
+    <linearGradient id="rule" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity=".9"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="4" y="8" width="196" height="36" rx="18" fill="#22D3EE" opacity=".35" filter="url(#glow)"/>
+  <rect x="4.5" y="8.5" width="195" height="35" rx="17.5" fill="#18181b" stroke="#22D3EE" stroke-opacity=".9"/>
+  <circle cx="26" cy="26" r="4.5" fill="#22D3EE"/>
+  <text x="40" y="32" fill="#f4f4f5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:17px;font-weight:700;letter-spacing:2.5px">SECTION 02</text>
+  <text x="214" y="32" fill="#a1a1aa" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:17px;font-weight:600">/ 04</text>
+  <rect x="268" y="25" width="692" height="2" rx="1" fill="url(#rule)"/>
+</svg>
