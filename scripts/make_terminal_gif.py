@@ -38,9 +38,10 @@ FRAME_MS = 70
 PROMPT = [("→ ", SPEECH), ("~/profile ", LLM)]
 script = [
     ("cmd", "cat anhtu.yaml"),
-    ("out", [("name:       ", SPEECH), ('"Tran Anh Tu"', INK)]),
-    ("out", [("role:       ", SPEECH), ('"AI Engineer Intern, part-time"', INK)]),
-    ("out", [("school:     ", SPEECH), ('"HaUI, third year"', INK)]),
+    ("out", [("name:       ", SPEECH), ('"Trần Anh Tú"', INK)]),
+    ("out", [("seeking:    ", SPEECH), ('"AI Engineer Intern, part-time"', INK)]),
+    ("out", [("school:     ", SPEECH), ('"HaUI, AI, third year"', INK)]),
+    ("out", [("gpa:        ", SPEECH), ("3.54 / 4.0", INK)]),
     ("out", [("strongest:  ", SPEECH), ('"speaker diarization + ASR"', INK)]),
     ("out", [("building:   ", SPEECH), ('"MeetingMindAI"', INK)]),
     ("out", [("exploring:", SPEECH)]),
