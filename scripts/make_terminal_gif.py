@@ -154,7 +154,7 @@ def frame(n):
     rr(d, (ox - 1, oy - 1, ox + AW, oy + AH), 13, outline="#1f6feb")
 
     # status pill under the panel
-    pill = [("lofi beats", VISION), ("code", LLM), ("listen", "#58A6FF")]
+    pill = [("1 AM", VISION), ("rap", LLM), ("americano", GPU)]  # when, what is playing, what is in the cup
     pw = sum(SMALL.getlength(s) for s, _ in pill) + 22 * len(pill) + 14
     px = (PX0 + PX1 - pw) / 2
     rr(d, (px, py, px + pw, py + 26), 13, fill=PANEL, outline=LINE2)
