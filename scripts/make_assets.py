@@ -1,4 +1,4 @@
-"""Build the README's SVG assets in one palette: divider, footer wave, highlights,
+"""Build the README's SVG assets in one palette: divider, footer, highlights,
 section markers (section-01..04.svg) and the featured-project card.
 
 Run: python3 scripts/make_assets.py
@@ -46,47 +46,61 @@ divider = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{DW}" height="{DH}"
 </svg>'''
 (OUT / "divider.svg").write_text(divider)
 
-# ---------------------------------------------------------------- footer wave
+# ---------------------------------------------------------------- footer: end of the recording
+# The page read as a meeting recording: four speaker lanes in diarization style, speakers taking
+# turns with the odd overlap, and one playhead sweep that lights each turn as it passes.
+import random
 FW, FH = 960, 200
-
-
-def wave(amp, length, base, phase):
-    """A sine path two screens wide, so translating by whole wavelengths loops seamlessly."""
-    pts = [f"{k},{base + amp * math.sin(2 * math.pi * k / length + phase):.1f}" for k in range(0, FW * 2 + 1, 8)]
-    return f"M0,{FH} L" + " L".join(pts) + f" L{FW * 2},{FH} Z"
-
-
-layers = [  # amp, wavelength (divides FW), baseline, phase, colour, opacity, seconds
-    (10, 480, 140, 0.0, VISION, .18, 22),
-    (11, 320, 152, 1.3, LLM, .22, 16),
-    (8, 240, 166, 2.4, SPEECH, .32, 11),
-]
-paths = "".join(
-    f'<g class="drift" style="animation-duration:{s}s;--w:-{L * (FW // L)}px">'
-    f'<path d="{wave(a, L, b, ph)}" fill="{col}" fill-opacity="{op}"/></g>'
-    for a, L, b, ph, col, op, s in layers)
-
-footer = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" viewBox="0 0 {FW} {FH}" role="img" aria-labelledby="t">
-  <title id="t">"The most important thing in communication is hearing what isn't said." Peter Drucker</title>
+LX0, LX1 = 48, 912             # timeline extent
+LANE_Y, LANE_H, LANE_GAP = 106, 8, 12
+SPEAKERS = [SPEECH, LLM, VISION, GPU]
+rng = random.Random(16)        # fixed seed: the same "meeting" every build
+turns, t, prev = [], float(LX0), -1
+while t < LX1 - 30:
+    unheard = [k for k in range(4) if k != prev and k not in {x[0] for x in turns}]
+    spk = rng.choice(unheard or [k for k in range(4) if k != prev])  # everyone speaks early on
+    dur = rng.uniform(40, 130)
+    start = t - (rng.uniform(4, 14) if prev >= 0 and rng.random() < .22 else 0)  # occasional overlap
+    end = min(start + dur, LX1)
+    turns.append((spk, start, end))
+    t, prev = end + rng.uniform(2, 10), spk
+def lanes(opacity):
+    return "\n".join(
+        f'    <rect x="{x0:.1f}" y="{LANE_Y + k * (LANE_H + LANE_GAP)}" width="{x1 - x0:.1f}" height="{LANE_H}" rx="4" fill="{SPEAKERS[k]}" fill-opacity="{opacity}"/>'
+        for k, x0, x1 in turns)
+SWEEP = 9  # seconds per pass
+LANES_BOTTOM = LANE_Y + 3 * (LANE_H + LANE_GAP) + LANE_H
+footer = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" viewBox="0 0 {FW} {FH}" role="img" aria-labelledby="t">
+  <title id="t">Thanks for listening. End of recording: a speaker timeline with four speakers taking turns.</title>
   <defs>
     {BORDER}
-    <clipPath id="card"><rect width="{FW}" height="{FH}" rx="20"/></clipPath>
-    <linearGradient id="ink" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="{INK}"/><stop offset="1" stop-color="{DIM}"/></linearGradient>
+    <clipPath id="played"><rect class="sweep" x="{LX0 - (LX1 - LX0)}" y="0" width="{LX1 - LX0}" height="{FH}"/></clipPath>
+    <linearGradient id="head" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="{INK}" stop-opacity="0"/><stop offset=".5" stop-color="{INK}"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <style>
-    .drift {{ animation: drift linear infinite; }}
-    @keyframes drift {{ to {{ transform: translateX(var(--w)); }} }}
-    @media (prefers-reduced-motion: reduce) {{ .drift {{ animation: none; }} }}
+    .sweep, .head {{ animation: sweep {SWEEP}s linear infinite; }}
+    @keyframes sweep {{ 0% {{ transform: translateX(0); }} 88%, 100% {{ transform: translateX({LX1 - LX0}px); }} }}
+    .head {{ animation-name: head; }}
+    @keyframes head {{ 0% {{ transform: translateX(0); opacity: 1; }} 88% {{ transform: translateX({LX1 - LX0}px); opacity: 1; }} 100% {{ transform: translateX({LX1 - LX0}px); opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .sweep, .head {{ animation: none; }} .head {{ opacity: 0; }} .sweep {{ transform: translateX({LX1 - LX0}px); }} }}
   </style>
-  <g clip-path="url(#card)">
-    <rect width="{FW}" height="{FH}" fill="{BG}"/>
-    {paths}
+  <rect x=".5" y=".5" width="{FW - 1}" height="{FH - 1}" rx="20" fill="{BG}" stroke="url(#border)"/>
+  <text x="{LX0}" y="74" fill="{INK}" style="font-family:{SANS};font-size:34px;font-weight:600;letter-spacing:-.6px">Thanks for listening.</text>
+  <text x="{LX1}" y="74" text-anchor="end" fill="{FAINT}" style="font-family:{SANS};font-size:15px">End of recording</text>
+  <g>
+{lanes(.16)}
   </g>
-  <rect x=".5" y=".5" width="{FW - 1}" height="{FH - 1}" rx="20" fill="none" stroke="url(#border)"/>
-  <text x="{FW / 2}" y="66" text-anchor="middle" fill="url(#ink)" style="font-family:{SANS};font-size:22px;font-weight:600;letter-spacing:-.4px">&#8220;The most important thing in communication is hearing what isn&#8217;t said.&#8221;</text>
-  <text x="{FW / 2}" y="98" text-anchor="middle" fill="{DIM}" style="font-family:{MONO};font-size:13px">Peter Drucker</text>
-</svg>'''
-(OUT / "footer-wave.svg").write_text(footer)
+  <g clip-path="url(#played)">
+{lanes(.95)}
+  </g>
+  <g class="head">
+    <rect x="{LX0 - 1}" y="{LANE_Y - 18}" width="2" height="{LANES_BOTTOM - LANE_Y + 36}" fill="url(#head)"/>
+    <circle cx="{LX0}" cy="{LANE_Y - 18}" r="3.5" fill="{INK}"/>
+  </g>
+</svg>"""
+(OUT / "footer.svg").write_text(footer)
 
 # ---------------------------------------------------------------- highlights (bento)
 # Two proof cards. Every number here must be checkable: update them by hand when they change.
