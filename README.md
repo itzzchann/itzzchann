@@ -15,7 +15,7 @@
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-<sub><samp>SECTION 01 / 04</samp></sub>
+<samp>SECTION 01 / 04</samp>
 
 ## Featured project: MeetingMindAI
 
@@ -44,7 +44,7 @@ I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-<sub><samp>SECTION 02 / 04</samp></sub>
+<samp>SECTION 02 / 04</samp>
 
 ## Other projects
 
@@ -55,7 +55,7 @@ I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-<sub><samp>SECTION 03 / 04</samp></sub>
+<samp>SECTION 03 / 04</samp>
 
 ## Tech stack
 
@@ -74,7 +74,7 @@ I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
 
-<sub><samp>SECTION 04 / 04</samp></sub>
+<samp>SECTION 04 / 04</samp>
 
 ## Activity
 
