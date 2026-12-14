@@ -1,17 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="168" viewBox="0 0 480 168" role="img" aria-labelledby="t">
-  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings to speaker-labelled transcripts and meeting documents. Python.</title>
-  <defs><linearGradient id="border" x1="0" x2="1" y1="0" y2="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="t">
+  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings in, speaker-labelled transcripts and meeting documents out. Pipeline: Silero VAD finds when people speak, CAM++ who is speaking, Qwen3-ASR what is said, an LLM writes the summary.</title>
+  <defs>
+    <linearGradient id="border" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
       <stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/>
       <stop offset="1" stop-color="#58A6FF" stop-opacity=".35"/>
-    </linearGradient></defs>
-  <rect x=".5" y=".5" width="479" height="167" rx="14" fill="#18181b" stroke="url(#border)"/>
-  <rect x="24" y="0" width="56" height="3" rx="1.5" fill="#58A6FF"/>
-  <text x="24" y="38" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px"><tspan fill="#71717a">AE-AI-HIT16 /</tspan></text>
-  <text x="24" y="68" fill="#f4f4f5" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:26px;font-weight:700;letter-spacing:-.5px">MeetingMindAI</text>
-  <text x="24" y="94" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:14px">Vietnamese meeting recordings in, speaker-labelled</text>
-  <text x="24" y="113" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:14px">transcripts and meeting documents out.</text>
-  <rect x="24" y="128" width="62" height="22" rx="11" fill="#58A6FF" fill-opacity=".12" stroke="#58A6FF" stroke-opacity=".6"/><text x="55" y="143" text-anchor="middle" fill="#58A6FF" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">speech</text><rect x="93.6" y="128" width="77" height="22" rx="11" fill="#22D3EE" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".6"/><text x="132" y="143" text-anchor="middle" fill="#22D3EE" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">LLM docs</text><rect x="178.39999999999998" y="128" width="77" height="22" rx="11" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-opacity=".6"/><text x="217" y="143" text-anchor="middle" fill="#A78BFA" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">realtime</text><rect x="263.2" y="128" width="92" height="22" rx="11" fill="#FBBF24" fill-opacity=".12" stroke="#FBBF24" stroke-opacity=".6"/><text x="309" y="143" text-anchor="middle" fill="#FBBF24" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">GPU deploy</text>
-  <circle cx="406" cy="38" r="5" fill="#3572A5"/>
-  <text x="416" y="43" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:13px">Python</text>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" x2="1">
+      <stop offset="0" stop-color="#58A6FF"/><stop offset=".33" stop-color="#22D3EE"/><stop offset=".66" stop-color="#A78BFA"/><stop offset="1" stop-color="#FBBF24"/>
+    </linearGradient>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <style>
+    .pulse { animation: travel 4.5s cubic-bezier(.45,0,.55,1) infinite; }
+    @keyframes travel { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(488px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
+  </style>
+  <rect x=".5" y=".5" width="959" height="219" rx="18" fill="#18181b" stroke="url(#border)"/>
+  <rect x="36" y="0" width="64" height="3" rx="1.5" fill="#58A6FF"/>
+  <text x="36" y="48" fill="#71717a" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px">AE-AI-HIT16 /</text>
+  <text x="36" y="86" fill="#f4f4f5" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:34px;font-weight:700;letter-spacing:-.8px">MeetingMindAI</text>
+  <text x="36" y="118" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:17px">Vietnamese meetings in, speaker-</text>
+  <text x="36" y="142" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:17px">labelled transcripts and docs out.</text>
+  <rect x="36" y="166" width="67" height="26" rx="13" fill="#58A6FF" fill-opacity=".12" stroke="#58A6FF" stroke-opacity=".6"/>
+  <text x="70" y="184" text-anchor="middle" fill="#58A6FF" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px">speech</text>
+  <rect x="111.19999999999999" y="166" width="84" height="26" rx="13" fill="#22D3EE" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".6"/>
+  <text x="153" y="184" text-anchor="middle" fill="#22D3EE" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px">LLM docs</text>
+  <rect x="202.79999999999998" y="166" width="84" height="26" rx="13" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-opacity=".6"/>
+  <text x="245" y="184" text-anchor="middle" fill="#A78BFA" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px">realtime</text>
+  <rect x="294.4" y="166" width="100" height="26" rx="13" fill="#FBBF24" fill-opacity=".12" stroke="#FBBF24" stroke-opacity=".6"/>
+  <text x="344" y="184" text-anchor="middle" fill="#FBBF24" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px">GPU deploy</text>
+  <line x1="420" y1="40" x2="420" y2="180" stroke="#ffffff" stroke-opacity=".07"/>
+  <text x="452" y="50" fill="#71717a" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:13px;letter-spacing:1.5px">HOW IT WORKS</text>
+  <rect x="452" y="74" width="104" height="52" rx="12" fill="#58A6FF" fill-opacity=".10" stroke="#58A6FF" stroke-opacity=".75"/>
+  <text x="504.0" y="106" text-anchor="middle" fill="#f4f4f5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:15px;font-weight:700">Silero VAD</text>
+  <text x="504.0" y="152" text-anchor="middle" fill="#58A6FF" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px">when</text>
+  <rect x="580" y="74" width="104" height="52" rx="12" fill="#22D3EE" fill-opacity=".10" stroke="#22D3EE" stroke-opacity=".75"/>
+  <text x="632.0" y="106" text-anchor="middle" fill="#f4f4f5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:15px;font-weight:700">CAM++</text>
+  <text x="632.0" y="152" text-anchor="middle" fill="#22D3EE" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px">who</text>
+  <rect x="708" y="74" width="104" height="52" rx="12" fill="#A78BFA" fill-opacity=".10" stroke="#A78BFA" stroke-opacity=".75"/>
+  <text x="760.0" y="106" text-anchor="middle" fill="#f4f4f5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:15px;font-weight:700">Qwen3-ASR</text>
+  <text x="760.0" y="152" text-anchor="middle" fill="#A78BFA" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px">what</text>
+  <rect x="836" y="74" width="104" height="52" rx="12" fill="#FBBF24" fill-opacity=".10" stroke="#FBBF24" stroke-opacity=".75"/>
+  <text x="888.0" y="106" text-anchor="middle" fill="#f4f4f5" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:15px;font-weight:700">LLM</text>
+  <text x="888.0" y="152" text-anchor="middle" fill="#FBBF24" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px">summary</text>
+  <path d="M560 100.0 h14 m-5 -5 l5 5 l-5 5" fill="none" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M688 100.0 h14 m-5 -5 l5 5 l-5 5" fill="none" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M816 100.0 h14 m-5 -5 l5 5 l-5 5" fill="none" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="452" y="172" width="488" height="2" rx="1" fill="url(#flow)" opacity=".35"/>
+  <g class="pulse"><circle cx="452" cy="173" r="6" fill="#f4f4f5" filter="url(#soft)" opacity=".8"/><circle cx="452" cy="173" r="3" fill="#f4f4f5"/></g>
+  <circle cx="874" cy="44" r="5" fill="#3572A5"/>
+  <text x="884" y="49" fill="#a1a1aa" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;font-size:14px">Python</text>
 </svg>

@@ -17,21 +17,11 @@
 
 ## Featured project: MeetingMindAI
 
-<div align="center">
-<table>
-  <tr>
-    <td valign="middle"><a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="./assets/featured-meetingmindai.svg" width="420" alt="MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings to speaker-labelled transcripts and meeting documents" /></a></td>
-    <td valign="middle" align="left">
-      <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="https://img.shields.io/github/languages/top/AE-AI-HIT16/MeetingMindAI?style=flat&labelColor=18181b&color=22D3EE" height="24" alt="Top language" /></a><br />
-      <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/graphs/contributors"><img src="https://img.shields.io/github/contributors/AE-AI-HIT16/MeetingMindAI?style=flat&labelColor=18181b&color=A78BFA" height="24" alt="Contributors" /></a>
-    </td>
-  </tr>
-</table>
-</div>
+<p align="center">
+  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="./assets/featured-meetingmindai.svg" width="100%" alt="MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings in, speaker-labelled transcripts and meeting documents out. Pipeline: Silero VAD finds when people speak, CAM++ who is speaking, Qwen3-ASR what is said, an LLM writes the summary." /></a>
+</p>
 
-**MeetingMindAI** turns Vietnamese meeting recordings into speaker-labelled transcripts and meeting documents: Silero VAD → CAM++ → Qwen3-ASR 1.7B → LLM summaries.
-
-- **My part:** diarization and ASR, the realtime pipeline, backend integration and GPU deployment on RunPod & AWS EC2 · [my merged PRs](https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann)
+**My part:** diarization and ASR, the realtime pipeline, backend integration and GPU deployment on RunPod & AWS EC2.
 
 <img src="./assets/section-02.svg" width="100%" alt="Section 02 of 04" />
 

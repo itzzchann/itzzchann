@@ -139,27 +139,58 @@ for i, (acc, name) in enumerate(SECTIONS, 1):
     (OUT / f"section-{i:02d}.svg").write_text(sec)
 
 # ---------------------------------------------------------------- featured project card
-# Self-drawn repo card (no third-party card service), sized for the left cell of a two-cell table.
-CW2, CH2 = 480, 168
+# One full-width card: the project on the left, a small diagram of how it works on the right
+# (each stage answers one question about the meeting). No card service, no badge column.
+FW2, FH2 = 960, 220
+STAGES = [("Silero VAD", "when", SPEECH), ("CAM++", "who", LLM), ("Qwen3-ASR", "what", VISION), ("LLM", "summary", GPU)]
+NX0, NW, NG, NY, NH = 452, 104, 24, 74, 52   # first node x, node width, gap, node y, node height
+nodes, arrows = [], []
+for i, (name, role, col) in enumerate(STAGES):
+    x = NX0 + i * (NW + NG)
+    nodes.append(f"""  <rect x="{x}" y="{NY}" width="{NW}" height="{NH}" rx="12" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-opacity=".75"/>
+  <text x="{x + NW / 2}" y="{NY + 32}" text-anchor="middle" fill="{INK}" style="font-family:{MONO};font-size:15px;font-weight:700">{name}</text>
+  <text x="{x + NW / 2}" y="{NY + NH + 26}" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:14px">{role}</text>""")
+    if i:
+        ax = x - NG
+        arrows.append(f'  <path d="M{ax + 4} {NY + NH / 2} h{NG - 10} m-5 -5 l5 5 l-5 5" fill="none" stroke="{DIM}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+flow_y = NY + NH + 46
+flow_x0, flow_x1 = NX0, NX0 + 4 * NW + 3 * NG
 chips = [("speech", SPEECH), ("LLM docs", LLM), ("realtime", VISION), ("GPU deploy", GPU)]
-chip_svg, cx = [], 24
+chip_svg, cx = [], 36
 for label, col in chips:
-    w = 16 + len(label) * 7.6
-    chip_svg.append(f'<rect x="{cx}" y="128" width="{w:.0f}" height="22" rx="11" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".6"/>'
-                    f'<text x="{cx + w / 2:.0f}" y="143" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:12px">{label}</text>')
+    w = 18 + len(label) * 8.2
+    chip_svg.append(f'  <rect x="{cx}" y="166" width="{w:.0f}" height="26" rx="13" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".6"/>\n'
+                    f'  <text x="{cx + w / 2:.0f}" y="184" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:13px">{label}</text>')
     cx += w + 8
-card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CW2}" height="{CH2}" viewBox="0 0 {CW2} {CH2}" role="img" aria-labelledby="t">
-  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings to speaker-labelled transcripts and meeting documents. Python.</title>
-  <defs>{BORDER}</defs>
-  <rect x=".5" y=".5" width="{CW2 - 1}" height="{CH2 - 1}" rx="14" fill="{PANEL}" stroke="url(#border)"/>
-  <rect x="24" y="0" width="56" height="3" rx="1.5" fill="{SPEECH}"/>
-  <text x="24" y="38" style="font-family:{MONO};font-size:13px"><tspan fill="{FAINT}">AE-AI-HIT16 /</tspan></text>
-  <text x="24" y="68" fill="{INK}" style="font-family:{SANS};font-size:26px;font-weight:700;letter-spacing:-.5px">MeetingMindAI</text>
-  <text x="24" y="94" fill="{DIM}" style="font-family:{SANS};font-size:14px">Vietnamese meeting recordings in, speaker-labelled</text>
-  <text x="24" y="113" fill="{DIM}" style="font-family:{SANS};font-size:14px">transcripts and meeting documents out.</text>
-  {"".join(chip_svg)}
-  <circle cx="{CW2 - 74}" cy="38" r="5" fill="#3572A5"/>
-  <text x="{CW2 - 64}" y="43" fill="{DIM}" style="font-family:{SANS};font-size:13px">Python</text>
+card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{FW2}" height="{FH2}" viewBox="0 0 {FW2} {FH2}" role="img" aria-labelledby="t">
+  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings in, speaker-labelled transcripts and meeting documents out. Pipeline: Silero VAD finds when people speak, CAM++ who is speaking, Qwen3-ASR what is said, an LLM writes the summary.</title>
+  <defs>
+    {BORDER}
+    <linearGradient id="flow" x1="0" x2="1">
+      <stop offset="0" stop-color="{SPEECH}"/><stop offset=".33" stop-color="{LLM}"/><stop offset=".66" stop-color="{VISION}"/><stop offset="1" stop-color="{GPU}"/>
+    </linearGradient>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <style>
+    .pulse {{ animation: travel 4.5s cubic-bezier(.45,0,.55,1) infinite; }}
+    @keyframes travel {{ 0% {{ transform: translateX(0); opacity: 0; }} 8% {{ opacity: 1; }} 92% {{ opacity: 1; }} 100% {{ transform: translateX({flow_x1 - flow_x0}px); opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; opacity: 0; }} }}
+  </style>
+  <rect x=".5" y=".5" width="{FW2 - 1}" height="{FH2 - 1}" rx="18" fill="{PANEL}" stroke="url(#border)"/>
+  <rect x="36" y="0" width="64" height="3" rx="1.5" fill="{SPEECH}"/>
+  <text x="36" y="48" fill="{FAINT}" style="font-family:{MONO};font-size:14px">AE-AI-HIT16 /</text>
+  <text x="36" y="86" fill="{INK}" style="font-family:{SANS};font-size:34px;font-weight:700;letter-spacing:-.8px">MeetingMindAI</text>
+  <text x="36" y="118" fill="{DIM}" style="font-family:{SANS};font-size:17px">Vietnamese meetings in, speaker-</text>
+  <text x="36" y="142" fill="{DIM}" style="font-family:{SANS};font-size:17px">labelled transcripts and docs out.</text>
+{chr(10).join(chip_svg)}
+  <line x1="420" y1="40" x2="420" y2="{FH2 - 40}" stroke="#ffffff" stroke-opacity=".07"/>
+  <text x="{NX0}" y="50" fill="{FAINT}" style="font-family:{MONO};font-size:13px;letter-spacing:1.5px">HOW IT WORKS</text>
+{chr(10).join(nodes)}
+{chr(10).join(arrows)}
+  <rect x="{flow_x0}" y="{flow_y}" width="{flow_x1 - flow_x0}" height="2" rx="1" fill="url(#flow)" opacity=".35"/>
+  <g class="pulse"><circle cx="{flow_x0}" cy="{flow_y + 1}" r="6" fill="{INK}" filter="url(#soft)" opacity=".8"/><circle cx="{flow_x0}" cy="{flow_y + 1}" r="3" fill="{INK}"/></g>
+  <circle cx="{FW2 - 86}" cy="44" r="5" fill="#3572A5"/>
+  <text x="{FW2 - 76}" y="49" fill="{DIM}" style="font-family:{SANS};font-size:14px">Python</text>
 </svg>"""
 (OUT / "featured-meetingmindai.svg").write_text(card)
-print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| sections", len(SECTIONS), "| card", CW2, CH2)
+print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| sections", len(SECTIONS), "| card", FW2, FH2)
