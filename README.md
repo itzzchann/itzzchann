@@ -37,7 +37,7 @@
 ## Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,githubactions,aws,git&perline=8&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,githubactions,aws,linux,git&perline=9&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Linux, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
@@ -46,8 +46,8 @@
 | ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25 + RRF hybrid search, RAGAS evaluation · OpenAI / Groq APIs, PDF / DOCX export | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot), [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 | ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
 | ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-| ![Backend & Testing](https://img.shields.io/badge/Backend_%26_Testing-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel / SQLAlchemy, PostgreSQL, MinIO / S3, JWT auth, pytest (unit + E2E) | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Docker / Docker Compose, GitHub Actions, AWS EC2, RunPod Serverless, Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Backend & Testing](https://img.shields.io/badge/Backend_%26_Testing-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel / SQLAlchemy, PostgreSQL, MinIO / S3, JWT auth, pytest (unit + E2E), Streamlit | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection), [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
+| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Linux, Docker / Docker Compose, GitHub Actions, AWS EC2, RunPod Serverless, Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 
 <img src="./assets/section-04.svg" width="100%" alt="Section 04 of 04" />
 
