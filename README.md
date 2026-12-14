@@ -13,38 +13,17 @@
   <img src="./assets/terminal-about.gif" width="100%" alt="Terminal running neofetch: Trần Anh Tú, Computer Science at HaUI, year 3, GPA 3.54, OptivisionLab at HaUI, seeking a part-time AI Engineer internship in Hanoi, strongest in speaker diarization and ASR, building MeetingMindAI, exploring speech, LLMs and RAG, and computer vision, prefers shipping products over papers. Beside it, pixel art of a desk at night." />
 </p>
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
-<samp>SECTION 01 / 04</samp>
+<img src="./assets/section-01.svg" width="100%" alt="Section 01 of 04" />
 
 ## Featured project: MeetingMindAI
 
 <p align="center">
-  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="https://img.shields.io/badge/AE--AI--HIT16-MeetingMindAI-58A6FF?style=for-the-badge&logo=github&logoColor=white&labelColor=18181b" alt="MeetingMindAI repository" /></a>
-  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is%3Apr+is%3Amerged+author%3Aitzzchann"><img src="https://img.shields.io/github/issues-search?query=repo%3AAE-AI-HIT16%2FMeetingMindAI%20is%3Apr%20is%3Amerged%20author%3Aitzzchann&label=my%20merged%20PRs&style=for-the-badge&labelColor=18181b&color=22D3EE" alt="My merged pull requests in MeetingMindAI" /></a>
+  <a href="https://github.com/AE-AI-HIT16/MeetingMindAI"><img src="./assets/featured-meetingmindai.svg" width="100%" alt="MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings in, speaker-labelled transcripts and meeting documents out. Pipeline: Silero VAD finds when people speak, CAM++ who is speaking, Qwen3-ASR what is said, an LLM writes the summary." /></a>
 </p>
 
-A team system that turns Vietnamese meeting recordings into speaker-labelled
-transcripts and meeting documents. The offline pipeline is
+**My part:** diarization and ASR, the realtime pipeline, backend integration and GPU deployment on RunPod & AWS EC2.
 
-```text
-Silero VAD → CAM++ speaker embeddings → speaker turns → Qwen3-ASR 1.7B → LLM summary & documents
-```
-
-I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible for**, by merged PR:
-
-| Area | My pull requests |
-| :--- | :--- |
-| **Speech pipeline** | [#35](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/35) Silero VAD offline backend and diarization-first transcription · [#37](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/37) Qwen3-ASR 1.7B experiment, promoted to the default ASR |
-| **Speaker diarization** | [#9](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/9) sub-segmentation before embedding extraction · [#10](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/10) spectral + agglomerative clustering in place of the basic clusterer · [#12](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/12) word-level speaker attribution for ASR output · [#20](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/20) / [#21](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/21) VAD fixes for short audio, FFmpeg decoding of compressed formats |
-| **Realtime** | [#68](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/68) realtime pipeline v2: lower partial-transcript latency, partials reconciled by utterance, clean WebSocket shutdown |
-| **Backend & integration** | [#7](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/7) API ↔ LLM bridge · [#11](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/11) schema alignment · [#16](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/16) real database in place of the mock · [#17](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/17) meeting CRUD endpoints with E2E tests · [#31](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/31) phase 2 end-to-end integration with async document jobs · [#36](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/36) reproducible local setup, test suite isolated from live services |
-| **LLM & documents** | [#14](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/14) LLM summarize route · [#23](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/23) / [#25](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/25) Markdown / DOCX / PDF export · [#29](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/29) extraction-first document planner to cut LLM calls · [#39](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/39) export presets |
-| **Deploy & CI/CD** | [#42](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/42) / [#50](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/50) GPU inference on RunPod Serverless · [#63](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/63) frontend talks to the EC2 backend directly instead of the RunPod proxy · [#56](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/56) multi-stage Docker build · [#55](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/55) separate test and build jobs · [#58](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/58) split GPU config, disk cleanup before pull · [#59](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/59) / [#62](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/62) EC2 deploy fixes · [#43](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/43)–[#46](https://github.com/AE-AI-HIT16/MeetingMindAI/pull/46) Vercel deploy through GitHub Actions |
-
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
-<samp>SECTION 02 / 04</samp>
+<img src="./assets/section-02.svg" width="100%" alt="Section 02 of 04" />
 
 ## Other projects
 
@@ -53,28 +32,24 @@ I wrote 234 of the 424 commits on the `develop` branch. **What I was responsible
 | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) | A TOEIC tutor chatbot that runs fully offline: Gemma 2 on Ollama, hybrid BM25 + ChromaDB retrieval fused with RRF, on a plain CPU with 8 GB of RAM | LLMs & RAG |
 | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) | YOLOv8 marks each parking space free or taken from live video, served through FastAPI and a Streamlit dashboard | Computer vision |
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
-<samp>SECTION 03 / 04</samp>
+<img src="./assets/section-03.svg" width="100%" alt="Section 03 of 04" />
 
 ## Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,linux,git&perline=7&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, Linux, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,githubactions,aws,linux,git&perline=9&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Linux, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
 | :--- | :--- | :--- |
-| ![Speech & Voice AI](https://img.shields.io/badge/Speech_%26_Voice_AI-58A6FF?style=flat-square) | Speaker diarization, Silero VAD, CAM++ speaker embeddings, spectral / agglomerative clustering, Qwen3-ASR 1.7B, `torchaudio`, `librosa`, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-| ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25, RRF hybrid search, `sentence-transformers`, RAGAS evaluation | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
-| ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV, Pillow | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` GPU inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
-| ![Backend & Apps](https://img.shields.io/badge/Backend_%26_Apps-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel, PostgreSQL, MinIO / S3, Streamlit, Docker, Linux | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
-| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Docker multi-stage builds, GitHub Actions, AWS EC2, RunPod Serverless (GPU), Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Speech](https://img.shields.io/badge/Speech-58A6FF?style=flat-square) | Silero VAD, CAM++, spectral / agglomerative clustering, Qwen3-ASR 1.7B, faster-whisper, librosa, FFmpeg, WebSocket streaming | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![LLMs & RAG](https://img.shields.io/badge/LLMs_%26_RAG-22D3EE?style=flat-square) | LangChain, Ollama, Gemma 2, ChromaDB, BM25 + RRF hybrid search, RAGAS evaluation · OpenAI / Groq APIs, PDF / DOCX export | [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot), [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Computer Vision](https://img.shields.io/badge/Computer_Vision-A78BFA?style=flat-square) | YOLOv8 (Ultralytics), OpenCV | [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection) |
+| ![GPU Inference](https://img.shields.io/badge/GPU_Inference-FBBF24?style=flat-square) | PyTorch, Hugging Face Transformers, `bfloat16` inference | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
+| ![Backend & Testing](https://img.shields.io/badge/Backend_%26_Testing-FB7185?style=flat-square) | FastAPI, Pydantic, SQLModel / SQLAlchemy, PostgreSQL, MinIO / S3, JWT auth, pytest (unit + E2E), Streamlit | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI), [ParkVision AI](https://github.com/itzzchann/Team2_Parking_Detection), [TOEIC Master](https://github.com/itzzchann/Toeic_Chatbot) |
+| ![Deploy & CI/CD](https://img.shields.io/badge/Deploy_%26_CI%2FCD-34D399?style=flat-square) | Linux, Docker / Docker Compose, GitHub Actions, AWS EC2, RunPod Serverless, Vercel | [MeetingMindAI](https://github.com/AE-AI-HIT16/MeetingMindAI) |
 
-<p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
-
-<samp>SECTION 04 / 04</samp>
+<img src="./assets/section-04.svg" width="100%" alt="Section 04 of 04" />
 
 ## Activity
 

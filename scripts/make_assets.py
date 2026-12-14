@@ -1,4 +1,5 @@
-"""Build assets/divider.svg, assets/footer-wave.svg and assets/highlights.svg in the README palette.
+"""Build the README's SVG assets in one palette: divider, footer wave, highlights,
+section markers (section-01..04.svg) and the featured-project card.
 
 Run: python3 scripts/make_assets.py
 (The terminal GIF is built by scripts/make_terminal_gif.py.)
@@ -114,4 +115,82 @@ highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{H
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)
 
-print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH)
+
+# ---------------------------------------------------------------- section markers
+# One bar per README section: a glowing pill with the section number, "/ 04", and a rule that
+# fades out to the right. Each section takes one colour of the palette, in page order.
+SECTIONS = [(SPEECH, "Featured project"), (LLM, "Other projects"), (VISION, "Tech stack"), (GPU, "Activity")]
+SW, SH = 960, 52
+for i, (acc, name) in enumerate(SECTIONS, 1):
+    sec = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SW}" height="{SH}" viewBox="0 0 {SW} {SH}" role="img" aria-label="Section {i:02d} of {len(SECTIONS):02d}: {name}">
+  <defs>
+    <linearGradient id="rule" x1="0" x2="1">
+      <stop offset="0" stop-color="{acc}" stop-opacity=".9"/><stop offset="1" stop-color="{acc}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="4" y="8" width="196" height="36" rx="18" fill="{acc}" opacity=".35" filter="url(#glow)"/>
+  <rect x="4.5" y="8.5" width="195" height="35" rx="17.5" fill="{PANEL}" stroke="{acc}" stroke-opacity=".9"/>
+  <circle cx="26" cy="26" r="4.5" fill="{acc}"/>
+  <text x="40" y="32" fill="{INK}" style="font-family:{MONO};font-size:17px;font-weight:700;letter-spacing:2.5px">SECTION {i:02d}</text>
+  <text x="214" y="32" fill="{DIM}" style="font-family:{MONO};font-size:17px;font-weight:600">/ {len(SECTIONS):02d}</text>
+  <rect x="268" y="25" width="{SW - 268}" height="2" rx="1" fill="url(#rule)"/>
+</svg>"""
+    (OUT / f"section-{i:02d}.svg").write_text(sec)
+
+# ---------------------------------------------------------------- featured project card
+# One full-width card: the project on the left, a small diagram of how it works on the right
+# (each stage answers one question about the meeting). No card service, no badge column.
+FW2, FH2 = 960, 220
+STAGES = [("Silero VAD", "when", SPEECH), ("CAM++", "who", LLM), ("Qwen3-ASR", "what", VISION), ("LLM", "summary", GPU)]
+NX0, NW, NG, NY, NH = 452, 104, 24, 74, 52   # first node x, node width, gap, node y, node height
+nodes, arrows = [], []
+for i, (name, role, col) in enumerate(STAGES):
+    x = NX0 + i * (NW + NG)
+    nodes.append(f"""  <rect x="{x}" y="{NY}" width="{NW}" height="{NH}" rx="12" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-opacity=".75"/>
+  <text x="{x + NW / 2}" y="{NY + 32}" text-anchor="middle" fill="{INK}" style="font-family:{MONO};font-size:15px;font-weight:700">{name}</text>
+  <text x="{x + NW / 2}" y="{NY + NH + 26}" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:14px">{role}</text>""")
+    if i:
+        ax = x - NG
+        arrows.append(f'  <path d="M{ax + 4} {NY + NH / 2} h{NG - 10} m-5 -5 l5 5 l-5 5" fill="none" stroke="{DIM}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+flow_y = NY + NH + 46
+flow_x0, flow_x1 = NX0, NX0 + 4 * NW + 3 * NG
+chips = [("speech", SPEECH), ("LLM docs", LLM), ("realtime", VISION), ("GPU deploy", GPU)]
+chip_svg, cx = [], 36
+for label, col in chips:
+    w = 18 + len(label) * 8.2
+    chip_svg.append(f'  <rect x="{cx}" y="166" width="{w:.0f}" height="26" rx="13" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".6"/>\n'
+                    f'  <text x="{cx + w / 2:.0f}" y="184" text-anchor="middle" fill="{col}" style="font-family:{MONO};font-size:13px">{label}</text>')
+    cx += w + 8
+card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{FW2}" height="{FH2}" viewBox="0 0 {FW2} {FH2}" role="img" aria-labelledby="t">
+  <title id="t">MeetingMindAI by AE-AI-HIT16: Vietnamese meeting recordings in, speaker-labelled transcripts and meeting documents out. Pipeline: Silero VAD finds when people speak, CAM++ who is speaking, Qwen3-ASR what is said, an LLM writes the summary.</title>
+  <defs>
+    {BORDER}
+    <linearGradient id="flow" x1="0" x2="1">
+      <stop offset="0" stop-color="{SPEECH}"/><stop offset=".33" stop-color="{LLM}"/><stop offset=".66" stop-color="{VISION}"/><stop offset="1" stop-color="{GPU}"/>
+    </linearGradient>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <style>
+    .pulse {{ animation: travel 4.5s cubic-bezier(.45,0,.55,1) infinite; }}
+    @keyframes travel {{ 0% {{ transform: translateX(0); opacity: 0; }} 8% {{ opacity: 1; }} 92% {{ opacity: 1; }} 100% {{ transform: translateX({flow_x1 - flow_x0}px); opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; opacity: 0; }} }}
+  </style>
+  <rect x=".5" y=".5" width="{FW2 - 1}" height="{FH2 - 1}" rx="18" fill="{PANEL}" stroke="url(#border)"/>
+  <rect x="36" y="0" width="64" height="3" rx="1.5" fill="{SPEECH}"/>
+  <text x="36" y="48" fill="{FAINT}" style="font-family:{MONO};font-size:14px">AE-AI-HIT16 /</text>
+  <text x="36" y="86" fill="{INK}" style="font-family:{SANS};font-size:34px;font-weight:700;letter-spacing:-.8px">MeetingMindAI</text>
+  <text x="36" y="118" fill="{DIM}" style="font-family:{SANS};font-size:17px">Vietnamese meetings in, speaker-</text>
+  <text x="36" y="142" fill="{DIM}" style="font-family:{SANS};font-size:17px">labelled transcripts and docs out.</text>
+{chr(10).join(chip_svg)}
+  <line x1="420" y1="40" x2="420" y2="{FH2 - 40}" stroke="#ffffff" stroke-opacity=".07"/>
+  <text x="{NX0}" y="50" fill="{FAINT}" style="font-family:{MONO};font-size:13px;letter-spacing:1.5px">HOW IT WORKS</text>
+{chr(10).join(nodes)}
+{chr(10).join(arrows)}
+  <rect x="{flow_x0}" y="{flow_y}" width="{flow_x1 - flow_x0}" height="2" rx="1" fill="url(#flow)" opacity=".35"/>
+  <g class="pulse"><circle cx="{flow_x0}" cy="{flow_y + 1}" r="6" fill="{INK}" filter="url(#soft)" opacity=".8"/><circle cx="{flow_x0}" cy="{flow_y + 1}" r="3" fill="{INK}"/></g>
+  <circle cx="{FW2 - 86}" cy="44" r="5" fill="#3572A5"/>
+  <text x="{FW2 - 76}" y="49" fill="{DIM}" style="font-family:{SANS};font-size:14px">Python</text>
+</svg>"""
+(OUT / "featured-meetingmindai.svg").write_text(card)
+print("divider", DW, DH, "| footer", FW, FH, "| highlights", HW, HH, "| sections", len(SECTIONS), "| card", FW2, FH2)
