@@ -62,7 +62,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Thanks for listening. End of recording: a speaker timeline with four speakers taking turns." />
+  <img src="./assets/footer.svg" width="100%" alt="The most important thing in communication is hearing what isn't said. Peter Drucker" />
 </p>
 
 <p align="center"><sub>Desk pixel art in the terminal by Kirokaze</sub></p>

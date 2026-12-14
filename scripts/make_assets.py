@@ -46,59 +46,78 @@ divider = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{DW}" height="{DH}"
 </svg>'''
 (OUT / "divider.svg").write_text(divider)
 
-# ---------------------------------------------------------------- footer: end of the recording
-# The page read as a meeting recording: four speaker lanes in diarization style, speakers taking
-# turns with the odd overlap, and one playhead sweep that lights each turn as it passes.
-import random
-FW, FH = 960, 200
-LX0, LX1 = 48, 912             # timeline extent
-LANE_Y, LANE_H, LANE_GAP = 106, 8, 12
-SPEAKERS = [SPEECH, LLM, VISION, GPU]
-rng = random.Random(16)        # fixed seed: the same "meeting" every build
-turns, t, prev = [], float(LX0), -1
-while t < LX1 - 30:
-    unheard = [k for k in range(4) if k != prev and k not in {x[0] for x in turns}]
-    spk = rng.choice(unheard or [k for k in range(4) if k != prev])  # everyone speaks early on
-    dur = rng.uniform(40, 130)
-    start = t - (rng.uniform(4, 14) if prev >= 0 and rng.random() < .22 else 0)  # occasional overlap
-    end = min(start + dur, LX1)
-    turns.append((spk, start, end))
-    t, prev = end + rng.uniform(2, 10), spk
-def lanes(opacity):
-    return "\n".join(
-        f'    <rect x="{x0:.1f}" y="{LANE_Y + k * (LANE_H + LANE_GAP)}" width="{x1 - x0:.1f}" height="{LANE_H}" rx="4" fill="{SPEAKERS[k]}" fill-opacity="{opacity}"/>'
-        for k, x0, x1 in turns)
-SWEEP = 9  # seconds per pass
-LANES_BOTTOM = LANE_Y + 3 * (LANE_H + LANE_GAP) + LANE_H
+# ---------------------------------------------------------------- footer: waves
+# Bookends the header: same grid and drifting glow behind the quote, then four layered waves
+# in the palette rising from the bottom, with a thin bright crest riding the front wave.
+FW, FH = 960, 220
+
+
+def wave_pts(amp, length, base, phase):
+    """Sine points two screens wide, so translating by whole wavelengths loops seamlessly."""
+    return [(k, base + amp * math.sin(2 * math.pi * k / length + phase)) for k in range(0, FW * 2 + 1, 6)]
+
+
+def wave_fill(amp, length, base, phase):
+    pts = wave_pts(amp, length, base, phase)
+    return f"M0,{FH} L" + " L".join(f"{x},{y:.1f}" for x, y in pts) + f" L{FW * 2},{FH} Z"
+
+
+def wave_line(amp, length, base, phase):
+    pts = wave_pts(amp, length, base, phase)
+    return "M" + " L".join(f"{x},{y:.1f}" for x, y in pts)
+
+
+WAVES = [  # amp, wavelength (divides FW), baseline, phase, colour, top opacity, seconds
+    (14, 480, 128, 0.4, VISION, .30, 26),
+    (16, 320, 142, 1.6, LLM, .34, 19),
+    (12, 240, 158, 2.8, SPEECH, .42, 14),
+    (10, 192, 174, 0.9, GPU, .20, 11),
+]
+grads, layers = [], []
+for i, (amp, L, base, ph, col, op, sec) in enumerate(WAVES):
+    grads.append(f'<linearGradient id="w{i}" x1="0" x2="0" y1="{(base - amp) / FH:.2f}" y2="1">'
+                 f'<stop offset="0" stop-color="{col}" stop-opacity="{op}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>')
+    layers.append(f'<g class="drift" style="animation-duration:{sec}s;--w:-{L * (FW // L)}px"><path d="{wave_fill(amp, L, base, ph)}" fill="url(#w{i})"/></g>')
+# crest: a bright line on the front blue wave, drifting with it
+amp, L, base, ph, _, _, sec = WAVES[2]
+crest = (f'<g class="drift" style="animation-duration:{sec}s;--w:-{L * (FW // L)}px">'
+         f'<path d="{wave_line(amp, L, base, ph)}" fill="none" stroke="url(#crest)" stroke-width="1.6" opacity=".9"/></g>')
 footer = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" viewBox="0 0 {FW} {FH}" role="img" aria-labelledby="t">
-  <title id="t">Thanks for listening. End of recording: a speaker timeline with four speakers taking turns.</title>
+  <title id="t">"The most important thing in communication is hearing what isn't said." Peter Drucker</title>
   <defs>
     {BORDER}
-    <clipPath id="played"><rect class="sweep" x="{LX0 - (LX1 - LX0)}" y="0" width="{LX1 - LX0}" height="{FH}"/></clipPath>
-    <linearGradient id="head" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="{INK}" stop-opacity="0"/><stop offset=".5" stop-color="{INK}"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/>
+    <clipPath id="card"><rect width="{FW}" height="{FH}" rx="20"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+    <radialGradient id="fade" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="gridMask"><rect width="{FW}" height="{FH}" fill="url(#fade)"/></mask>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+    <linearGradient id="ink" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="{INK}"/><stop offset="1" stop-color="{DIM}"/></linearGradient>
+    <linearGradient id="crest" x1="0" x2="1">
+      <stop offset="0" stop-color="{SPEECH}" stop-opacity="0"/><stop offset=".15" stop-color="{SPEECH}"/>
+      <stop offset=".4" stop-color="{LLM}"/><stop offset=".65" stop-color="{VISION}"/><stop offset=".85" stop-color="{GPU}"/><stop offset="1" stop-color="{GPU}" stop-opacity="0"/>
     </linearGradient>
+    {"".join(grads)}
   </defs>
   <style>
-    .sweep, .head {{ animation: sweep {SWEEP}s linear infinite; }}
-    @keyframes sweep {{ 0% {{ transform: translateX(0); }} 88%, 100% {{ transform: translateX({LX1 - LX0}px); }} }}
-    .head {{ animation-name: head; }}
-    @keyframes head {{ 0% {{ transform: translateX(0); opacity: 1; }} 88% {{ transform: translateX({LX1 - LX0}px); opacity: 1; }} 100% {{ transform: translateX({LX1 - LX0}px); opacity: 0; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .sweep, .head {{ animation: none; }} .head {{ opacity: 0; }} .sweep {{ transform: translateX({LX1 - LX0}px); }} }}
+    .drift {{ animation: drift linear infinite; }}
+    @keyframes drift {{ to {{ transform: translateX(var(--w)); }} }}
+    .orb1 {{ animation: o1 16s ease-in-out infinite alternate; }}
+    .orb2 {{ animation: o2 20s ease-in-out infinite alternate; }}
+    @keyframes o1 {{ to {{ transform: translate(160px, 20px); }} }}
+    @keyframes o2 {{ to {{ transform: translate(-180px, -10px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .drift, .orb1, .orb2 {{ animation: none; }} }}
   </style>
-  <rect x=".5" y=".5" width="{FW - 1}" height="{FH - 1}" rx="20" fill="{BG}" stroke="url(#border)"/>
-  <text x="{LX0}" y="74" fill="{INK}" style="font-family:{SANS};font-size:34px;font-weight:600;letter-spacing:-.6px">Thanks for listening.</text>
-  <text x="{LX1}" y="74" text-anchor="end" fill="{FAINT}" style="font-family:{SANS};font-size:15px">End of recording</text>
-  <g>
-{lanes(.16)}
+  <g clip-path="url(#card)">
+    <rect width="{FW}" height="{FH}" fill="{BG}"/>
+    <circle class="orb1" cx="260" cy="40" r="140" fill="{SPEECH}" opacity=".16" filter="url(#blur)"/>
+    <circle class="orb2" cx="720" cy="60" r="150" fill="{LLM}" opacity=".10" filter="url(#blur)"/>
+    <rect width="{FW}" height="{FH}" fill="url(#grid)" mask="url(#gridMask)"/>
+    {"".join(layers)}
+    {crest}
   </g>
-  <g clip-path="url(#played)">
-{lanes(.95)}
-  </g>
-  <g class="head">
-    <rect x="{LX0 - 1}" y="{LANE_Y - 10}" width="2" height="{LANES_BOTTOM - LANE_Y + 24}" fill="url(#head)"/>
-    <circle cx="{LX0}" cy="{LANE_Y - 10}" r="3.5" fill="{INK}"/>
-  </g>
+  <rect x=".5" y=".5" width="{FW - 1}" height="{FH - 1}" rx="20" fill="none" stroke="url(#border)"/>
+  <text x="{FW / 2}" y="62" text-anchor="middle" fill="url(#ink)" style="font-family:{SANS};font-size:23px;font-weight:600;letter-spacing:-.4px">&#8220;The most important thing in communication is hearing what isn&#8217;t said.&#8221;</text>
+  <text x="{FW / 2}" y="92" text-anchor="middle" fill="{DIM}" style="font-family:{SANS};font-size:14px">Peter Drucker</text>
 </svg>"""
 (OUT / "footer.svg").write_text(footer)
 
