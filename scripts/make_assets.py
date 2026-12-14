@@ -92,7 +92,7 @@ footer = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{FW}" height="{FH}" 
 #   GPA: transcript. PRs: github.com/AE-AI-HIT16/MeetingMindAI/pulls?q=is:pr+is:merged+author:itzzchann
 #   Commits: `git shortlog -sn --no-merges origin/develop` on MeetingMindAI (develop is the working branch).
 CELLS = [  # accent, label, big, unit, sub line
-    (SPEECH, "ACADEMICS", "3.54", "/ 4.0 GPA", "Artificial Intelligence · HaUI · third year"),
+    (SPEECH, "ACADEMICS", "3.54", "/ 4.0 GPA", "Computer Science · HaUI · third year"),
     (LLM, "MEETINGMINDAI · MY PART", "43", "PRs merged", "234/424 commits on develop · speech, backend, deploy"),
 ]
 HW, HH, GAP = 960, 132, 16
@@ -109,7 +109,7 @@ for i, (acc, label, big, unit, sub) in enumerate(CELLS):
     <text x="24" y="112" fill="{DIM}" style="font-family:{MONO};font-size:13px">{sub}</text>
   </g>''')
 highlights = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{HW}" height="{HH}" viewBox="0 0 {HW} {HH}" role="img" aria-labelledby="t">
-  <title id="t">GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop.</title>
+  <title id="t">GPA 3.54 out of 4.0 in Computer Science at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop.</title>
   <defs>{BORDER}</defs>{"".join(cards)}
 </svg>'''
 (OUT / "highlights.svg").write_text(highlights)

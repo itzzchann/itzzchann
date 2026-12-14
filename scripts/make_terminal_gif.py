@@ -40,22 +40,22 @@ def prompt(cwd):
     return [("→ ", SPEECH), (f"{cwd} ", LLM)]
 
 
-# Each fact on this card appears nowhere else on the profile: identity, contact and numbers
-# live in the header, badges and highlights strip. The git log lines are real commits of mine
-# on MeetingMindAI's develop branch (5 picked out of 234), so keep them in sync if you edit them.
+# A neofetch-style self-introduction. Keep every line true: it is the first thing read about me.
 script = [
-    ("cmd", "cat anhtu.yaml", "~/profile"),
-    ("out", [("strongest:  ", SPEECH), ('"speaker diarization + ASR"', INK)]),
-    ("out", [("approach:   ", SPEECH), (">-", DIM)]),
-    ("out", [("  From raw audio to something people can use.", INK)]),
-    ("cmd", "git log --oneline --author=itzz", "~/MeetingMindAI"),
-    ("log", [("e6c80c0 ", GPU), ("feat(runpod): ", BACK), ("switch to Qwen3-ASR-1.7B GPU config", INK)]),
-    ("log", [("d59c17b ", GPU), ("fix(realtime): ", BACK), ("preserve streaming resampler phase", INK)]),
-    ("log", [("ae007f4 ", GPU), ("feat(asr): ", BACK), ("promote Qwen3-ASR 1.7B as default", INK)]),
-    ("log", [("572172d ", GPU), ("feat(vad): ", BACK), ("add Silero VAD offline backend", INK)]),
-    ("log", [("6883e88 ", GPU), ("fix(audio): ", BACK), ("decode compressed formats with ffmpeg", INK)]),
-    ("log", [("… 5 picked of 234 commits on develop", FAINT)]),
-    ("end", "~/MeetingMindAI"),
+    ("cmd", "neofetch", "~"),
+    ("out", [("anhtu", SPEECH), ("@", DIM), ("haui", LLM)]),
+    ("out", [("----------", FAINT)]),
+    ("out", [("Name:      ", SPEECH), ("Trần Anh Tú", INK)]),
+    ("out", [("Study:     ", SPEECH), ("Computer Science @ HaUI · year 3", INK)]),
+    ("out", [("GPA:       ", SPEECH), ("3.54 / 4.0", INK)]),
+    ("out", [("Lab:       ", SPEECH), ("OptivisionLab, HaUI", INK)]),
+    ("out", [("Seeking:   ", SPEECH), ("AI Engineer intern · part-time · Hanoi", INK)]),
+    ("out", [("Strongest: ", SPEECH), ("speaker diarization + ASR", INK)]),
+    ("out", [("Building:  ", SPEECH), ("MeetingMindAI", INK)]),
+    ("out", [("Exploring: ", SPEECH), ("speech · LLMs & RAG · computer vision", INK)]),
+    ("out", [("Prefers:   ", SPEECH), ("shipping products over papers", INK)]),
+    ("bar",),
+    ("end", "~"),
 ]
 
 # Expand into a timeline of (frame, kind, payload, cwd)
@@ -64,8 +64,8 @@ for item in script:
     if item[0] == "cmd":
         events.append((f, "cmd", item[1], item[2]))
         f += 4 + math.ceil(len(item[1]) / 2) + 4  # pause, type 2 chars/frame, pause
-    elif item[0] in ("out", "log"):
-        events.append((f, item[0], item[1], None))
+    elif item[0] in ("out", "log", "bar"):
+        events.append((f, item[0], item[1] if len(item) > 1 else None, None))
         f += 2
     else:
         events.append((f, "end", None, item[1]))
@@ -113,13 +113,13 @@ def frame(n):
     d.line((1, 40, W - 2, 40), fill=LINE)
     for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
         d.ellipse((18 + i * 20, 14, 30 + i * 20, 26), fill=c)
-    title = "anhtu@haui: ~/profile - zsh"
+    title = "anhtu@haui: ~ - zsh"
     d.text(((W - SMALL.getlength(title)) / 2, 13), title, font=SMALL, fill=FAINT)
     d.text((W - 24 - SMALL.getlength("utf-8"), 13), "utf-8", font=SMALL, fill=FAINT)
     d.line((520, 52, 520, H - 14), fill=LINE)
 
     # ---- left: terminal
-    x0, y, lh = 24, 56, 22
+    x0, y, lh = 24, 54, 21
     for ev_f, kind, payload, cwd in events:
         if ev_f > n:
             break
@@ -136,6 +136,10 @@ def frame(n):
             draw_text_runs(d, x0, y, payload)
         elif kind == "log":
             draw_text_runs(d, x0, y + 3, payload, LOG)
+        elif kind == "bar":  # neofetch colour blocks, in the README palette
+            y += 6
+            for i, c in enumerate([SPEECH, LLM, VISION, GPU, BACK, "#34D399", DIM, INK]):
+                d.rectangle((x0 + i * 26, y + 2, x0 + i * 26 + 22, y + 16), fill=c)
         else:
             y += 8
             x = draw_text_runs(d, x0, y, prompt(cwd), MONO_B)
