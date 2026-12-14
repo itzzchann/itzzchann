@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-labelledby="t">
-  <title id="t">GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 21 merged pull requests, 83 of 181 commits.</title>
+  <title id="t">GPA 3.54 out of 4.0 in Artificial Intelligence at HaUI. MeetingMindAI: 43 merged pull requests, 234 of 424 commits on develop.</title>
   <defs><linearGradient id="border" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
       <stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/>
@@ -16,7 +16,7 @@
     <rect x=".5" y=".5" width="471.0" height="131" rx="16" fill="#18181b" stroke="url(#border)"/>
     <rect x="22" y="0" width="56" height="3" rx="1.5" fill="#22D3EE"/>
     <text x="24" y="36" fill="#22D3EE" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:11px;letter-spacing:1.6px">MEETINGMINDAI · MY PART</text>
-    <text x="22" y="84" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"><tspan fill="#f4f4f5" style="font-size:44px;font-weight:700;letter-spacing:-1px">21</tspan><tspan dx="10" fill="#a1a1aa" style="font-size:18px;font-weight:500">PRs merged</tspan></text>
-    <text x="24" y="112" fill="#71717a" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">83 of 181 commits (46%) · diarization, ASR, realtime</text>
+    <text x="22" y="84" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"><tspan fill="#f4f4f5" style="font-size:44px;font-weight:700;letter-spacing:-1px">43</tspan><tspan dx="10" fill="#a1a1aa" style="font-size:18px;font-weight:500">PRs merged</tspan></text>
+    <text x="24" y="112" fill="#71717a" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:12px">234 of 424 commits on develop (55%) · speech, backend, deploy</text>
   </g>
 </svg>
