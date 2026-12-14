@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="t">
-  <title id="t">Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs, vision and GPU.</title>
+  <title id="t">Hey, I'm Anh Tú. Open to AI Engineer internships in Hanoi: speech first, plus LLMs and vision.</title>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
@@ -30,14 +30,13 @@
     .orb2 { animation: drift2 18s ease-in-out infinite alternate; }
     @keyframes drift1 { to { transform: translate(140px, 40px); } }
     @keyframes drift2 { to { transform: translate(-160px, -30px); } }
-    .line { opacity: 0; animation: cycle 16s infinite; }
+    .line { opacity: 0; animation: cycle 12s infinite; }
     .l2 { animation-delay: 4s; }
     .l3 { animation-delay: 8s; }
-    .l4 { animation-delay: 12s; }
     @keyframes cycle {
       0%      { opacity: 0; transform: translateY(10px); }
-      3%, 22% { opacity: 1; transform: translateY(0); }
-      25%, 100% { opacity: 0; transform: translateY(-10px); }
+      4%, 30% { opacity: 1; transform: translateY(0); }
+      34%, 100% { opacity: 0; transform: translateY(-10px); }
     }
     .cursor { animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
@@ -76,12 +75,11 @@
       <text class="line" x="92" y="222">teaching machines to listen<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
       <text class="line l2" x="92" y="222">speaker diarization &amp; ASR<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
       <text class="line l3" x="92" y="222">offline RAG chatbots &amp; YOLO<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
-      <text class="line l4" x="92" y="222">CUDA &amp; GPU inference<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
     </g>
   </g>
 
   <g class="rise r3"><g class="float">
-    <rect x="640" y="56" width="272" height="182" rx="14" fill="#18181b" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/>
+    <rect x="640" y="56" width="272" height="150" rx="14" fill="#18181b" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/>
     <circle cx="662" cy="78" r="5" fill="#ff5f57"/><circle cx="680" cy="78" r="5" fill="#febc2e"/><circle cx="698" cy="78" r="5" fill="#28c840"/>
     <text x="890" y="82" text-anchor="end" class="mono" font-size="11" fill="#71717a">~/projects</text>
     <line x1="640" y1="96" x2="912" y2="96" stroke="#ffffff" stroke-opacity=".08"/>
@@ -89,7 +87,6 @@
       <circle cx="664" cy="121" r="4" fill="#58a6ff"/><text x="680" y="126">MeetingMindAI</text>
       <circle cx="664" cy="153" r="4" fill="#22d3ee"/><text x="680" y="158">toeic-master</text>
       <circle cx="664" cy="185" r="4" fill="#a78bfa"/><text x="680" y="190">parkvision-ai</text>
-      <circle cx="664" cy="217" r="4" fill="#fbbf24"/><text x="680" y="222">fdtd-3d-gpu-hpc</text>
     </g>
   </g></g>
 
