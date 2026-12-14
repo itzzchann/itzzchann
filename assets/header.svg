@@ -30,57 +30,17 @@
     .orb2 { animation: drift2 18s ease-in-out infinite alternate; }
     @keyframes drift1 { to { transform: translate(140px, 40px); } }
     @keyframes drift2 { to { transform: translate(-160px, -30px); } }
-    /* typed strengths: one line every 4s, typed then held, then the next */
-    [class^="t"] { opacity: 0; }
-    @keyframes show { 0%, 23.44% { opacity: 1; } 23.45%, 100% { opacity: 0; } }
-    .t0 { animation: show 16s infinite 0s; }
-    .w0 { animation: w0 16s infinite 0s; }
-    @keyframes w0 {
-      0% { transform: translateX(-392.8px); animation-timing-function: steps(36, end); }
-      8.12%, 100% { transform: translateX(0); }
+    /* strengths: one whole line at a time, rising in and fading out */
+    .s { opacity: 0; animation: swap 14.0s infinite; }
+    .s1 { animation-delay: 3.5s; }
+    .s2 { animation-delay: 7.0s; }
+    .s3 { animation-delay: 10.5s; }
+    @keyframes swap {
+      0%      { opacity: 0; transform: translateY(10px); }
+      3%, 22% { opacity: 1; transform: translateY(0); }
+      25%, 100% { opacity: 0; transform: translateY(-10px); }
     }
-    .c0 { animation: c0 16s infinite 0s; }
-    @keyframes c0 {
-      0% { transform: translateX(-388.8px); animation-timing-function: steps(36, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .t1 { animation: show 16s infinite 4s; }
-    .w1 { animation: w1 16s infinite 4s; }
-    @keyframes w1 {
-      0% { transform: translateX(-392.8px); animation-timing-function: steps(36, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .c1 { animation: c1 16s infinite 4s; }
-    @keyframes c1 {
-      0% { transform: translateX(-388.8px); animation-timing-function: steps(36, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .t2 { animation: show 16s infinite 8s; }
-    .w2 { animation: w2 16s infinite 8s; }
-    @keyframes w2 {
-      0% { transform: translateX(-241.6px); animation-timing-function: steps(22, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .c2 { animation: c2 16s infinite 8s; }
-    @keyframes c2 {
-      0% { transform: translateX(-237.6px); animation-timing-function: steps(22, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .t3 { animation: show 16s infinite 12s; }
-    .w3 { animation: w3 16s infinite 12s; }
-    @keyframes w3 {
-      0% { transform: translateX(-360.4px); animation-timing-function: steps(33, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    .c3 { animation: c3 16s infinite 12s; }
-    @keyframes c3 {
-      0% { transform: translateX(-356.4px); animation-timing-function: steps(33, end); }
-      8.12%, 100% { transform: translateX(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      [class^="t"], [class^="w"], [class^="c"] { animation: none !important; }
-      .t0 { opacity: 1; }
-    }
+    @media (prefers-reduced-motion: reduce) { .s { animation: none; } .s0 { opacity: 1; } }
     .cursor { animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
     .dot { animation: pulse 2s ease-in-out infinite; transform-origin: 64px 56px; }
@@ -116,30 +76,14 @@
     <text x="48" y="224">speech is where I&#8217;ve gone deepest.</text>
   </g>
 
-  <defs>
-    <clipPath id="type0"><rect class="w0" x="92" y="246" width="392.8" height="30"/></clipPath>
-    <clipPath id="type1"><rect class="w1" x="92" y="246" width="392.8" height="30"/></clipPath>
-    <clipPath id="type2"><rect class="w2" x="92" y="246" width="241.6" height="30"/></clipPath>
-    <clipPath id="type3"><rect class="w3" x="92" y="246" width="360.4" height="30"/></clipPath>
-  </defs>
   <g class="rise r3 mono" font-size="18">
     <text x="48" y="268" fill="#71717a">~</text>
     <text x="66" y="268" fill="#58a6ff">❯</text>
-    <g class="t0">
-      <g clip-path="url(#type0)"><text x="92" y="268" fill="#f4f4f5" textLength="388.8" lengthAdjust="spacingAndGlyphs">speaker diarization + Vietnamese ASR</text></g>
-      <g class="c0"><rect class="cursor" x="484.8" y="253" width="9" height="19" rx="1" fill="#58a6ff"/></g>
-    </g>
-    <g class="t1">
-      <g clip-path="url(#type1)"><text x="92" y="268" fill="#f4f4f5" textLength="388.8" lengthAdjust="spacingAndGlyphs">LLM summaries &amp; offline RAG chatbots</text></g>
-      <g class="c1"><rect class="cursor" x="484.8" y="253" width="9" height="19" rx="1" fill="#22d3ee"/></g>
-    </g>
-    <g class="t2">
-      <g clip-path="url(#type2)"><text x="92" y="268" fill="#f4f4f5" textLength="237.6" lengthAdjust="spacingAndGlyphs">YOLOv8 computer vision</text></g>
-      <g class="c2"><rect class="cursor" x="333.6" y="253" width="9" height="19" rx="1" fill="#a78bfa"/></g>
-    </g>
-    <g class="t3">
-      <g clip-path="url(#type3)"><text x="92" y="268" fill="#f4f4f5" textLength="356.4" lengthAdjust="spacingAndGlyphs">GPU inference on RunPod &amp; AWS EC2</text></g>
-      <g class="c3"><rect class="cursor" x="452.4" y="253" width="9" height="19" rx="1" fill="#fbbf24"/></g>
+    <g fill="#f4f4f5">
+      <text class="s s0" x="92" y="268">speaker diarization + Vietnamese ASR<tspan class="cursor" fill="#58a6ff"> ▌</tspan></text>
+      <text class="s s1" x="92" y="268">LLM summaries &amp; offline RAG chatbots<tspan class="cursor" fill="#22d3ee"> ▌</tspan></text>
+      <text class="s s2" x="92" y="268">YOLOv8 computer vision<tspan class="cursor" fill="#a78bfa"> ▌</tspan></text>
+      <text class="s s3" x="92" y="268">GPU inference on RunPod &amp; AWS EC2<tspan class="cursor" fill="#fbbf24"> ▌</tspan></text>
     </g>
   </g>
 
