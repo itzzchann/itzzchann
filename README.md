@@ -37,7 +37,7 @@
 ## Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,postgres,docker,githubactions,aws,linux,git&perline=9&theme=dark" alt="Python, PyTorch, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Linux, Git" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,opencv,fastapi,postgres,docker,githubactions,aws,vercel,linux,git&perline=11&theme=dark" alt="Python, PyTorch, OpenCV, FastAPI, PostgreSQL, Docker, GitHub Actions, AWS, Vercel, Linux, Git" />
 </p>
 
 | Domain | Tools I've used | Used in |
@@ -62,7 +62,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/footer-wave.svg" width="100%" alt="The most important thing in communication is hearing what isn't said. Peter Drucker" />
+  <img src="./assets/footer.svg" width="100%" alt="The most important thing in communication is hearing what isn't said. Peter Drucker" />
 </p>
 
 <p align="center"><sub>Desk pixel art in the terminal by Kirokaze</sub></p>
